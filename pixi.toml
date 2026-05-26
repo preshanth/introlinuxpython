@@ -1,0 +1,16 @@
+[project]
+name = "synthesis-imaging-intro"
+version = "0.1.0"
+description = "Intro to Linux and Python -- 21st Synthesis Imaging Workshop"
+
+[dependencies]
+python = ">=3.12"
+numpy = "*"
+matplotlib = "*"
+astropy = "*"
+jupyter = "*"
+uv = "*"
+
+[tasks]
+notebook = "jupyter notebook"
+lab = "jupyter lab"

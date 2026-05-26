@@ -1,0 +1,25 @@
+# Quarto source files (instructor use only)
+slides_bash.qmd
+slides.qmd
+commandline_demo.md
+lesson_plan.md
+
+# Notebook checkpoints
+.ipynb_checkpoints/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Virtual environments
+.venv/
+env/
+venv/
+
+# pixi
+.pixi/
+
+# OS files
+.DS_Store
+Thumbs.db

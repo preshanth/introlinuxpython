@@ -1,0 +1,1556 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<script src="slides_files/libs/clipboard/clipboard.min.js"></script>
+<script src="slides_files/libs/quarto-html/tabby.min.js"></script>
+<script src="slides_files/libs/quarto-html/popper.min.js"></script>
+<script src="slides_files/libs/quarto-html/tippy.umd.min.js"></script>
+<link href="slides_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="slides_files/libs/quarto-html/light-border.css" rel="stylesheet">
+<link href="slides_files/libs/quarto-html/quarto-syntax-highlighting-dark-23bbe8b5e4efc1e257f6d59dce478b08.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.9.37">
+
+  <title>Introduction to Linux and Python</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
+  <link rel="stylesheet" href="slides_files/libs/revealjs/dist/reset.css">
+  <link rel="stylesheet" href="slides_files/libs/revealjs/dist/reveal.css">
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+      vertical-align: middle;
+    }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+      }
+    pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+    div.sourceCode
+      { color: #e1e4e8; background-color: #24292e; }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span { color: #e1e4e8; } /* Normal */
+    code span.al { color: #ff5555; font-weight: bold; } /* Alert */
+    code span.an { color: #6a737d; } /* Annotation */
+    code span.at { color: #f97583; } /* Attribute */
+    code span.bn { color: #79b8ff; } /* BaseN */
+    code span.bu { color: #f97583; } /* BuiltIn */
+    code span.cf { color: #f97583; } /* ControlFlow */
+    code span.ch { color: #9ecbff; } /* Char */
+    code span.cn { color: #79b8ff; } /* Constant */
+    code span.co { color: #6a737d; } /* Comment */
+    code span.cv { color: #6a737d; } /* CommentVar */
+    code span.do { color: #6a737d; } /* Documentation */
+    code span.dt { color: #f97583; } /* DataType */
+    code span.dv { color: #79b8ff; } /* DecVal */
+    code span.er { color: #ff5555; text-decoration: underline; } /* Error */
+    code span.ex { color: #f97583; font-weight: bold; } /* Extension */
+    code span.fl { color: #79b8ff; } /* Float */
+    code span.fu { color: #b392f0; } /* Function */
+    code span.im { color: #9ecbff; } /* Import */
+    code span.in { color: #6a737d; } /* Information */
+    code span.kw { color: #f97583; } /* Keyword */
+    code span.op { color: #e1e4e8; } /* Operator */
+    code span.ot { color: #b392f0; } /* Other */
+    code span.pp { color: #f97583; } /* Preprocessor */
+    code span.re { color: #6a737d; } /* RegionMarker */
+    code span.sc { color: #79b8ff; } /* SpecialChar */
+    code span.ss { color: #9ecbff; } /* SpecialString */
+    code span.st { color: #9ecbff; } /* String */
+    code span.va { color: #ffab70; } /* Variable */
+    code span.vs { color: #9ecbff; } /* VerbatimString */
+    code span.wa { color: #ff5555; } /* Warning */
+  </style>
+  <link rel="stylesheet" href="slides_files/libs/revealjs/dist/theme/quarto-a744a2b370710ab7168324db5d172d71.css">
+  <link href="slides_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
+  <link href="slides_files/libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
+  <link href="slides_files/libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
+  <link href="slides_files/libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
+  <style type="text/css">
+    .reveal div.sourceCode {
+      margin: 0;
+      overflow: auto;
+    }
+    .reveal div.hanging-indent {
+      margin-left: 1em;
+      text-indent: -1em;
+    }
+    .reveal .slide:not(.center) {
+      height: 100%;
+    }
+    .reveal .slide.scrollable {
+      overflow-y: auto;
+    }
+    .reveal .footnotes {
+      height: 100%;
+      overflow-y: auto;
+    }
+    .reveal .slide .absolute {
+      position: absolute;
+      display: block;
+    }
+    .reveal .footnotes ol {
+      counter-reset: ol;
+      list-style-type: none; 
+      margin-left: 0;
+    }
+    .reveal .footnotes ol li:before {
+      counter-increment: ol;
+      content: counter(ol) ". "; 
+    }
+    .reveal .footnotes ol li > p:first-child {
+      display: inline-block;
+    }
+    .reveal .slide ul,
+    .reveal .slide ol {
+      margin-bottom: 0.5em;
+    }
+    .reveal .slide ul li,
+    .reveal .slide ol li {
+      margin-top: 0.4em;
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide ul[role="tablist"] li {
+      margin-bottom: 0;
+    }
+    .reveal .slide ul li > *:first-child,
+    .reveal .slide ol li > *:first-child {
+      margin-block-start: 0;
+    }
+    .reveal .slide ul li > *:last-child,
+    .reveal .slide ol li > *:last-child {
+      margin-block-end: 0;
+    }
+    .reveal .slide .columns:nth-child(3) {
+      margin-block-start: 0.8em;
+    }
+    .reveal blockquote {
+      box-shadow: none;
+    }
+    .reveal .tippy-content>* {
+      margin-top: 0.2em;
+      margin-bottom: 0.7em;
+    }
+    .reveal .tippy-content>*:last-child {
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide > img.stretch.quarto-figure-center,
+    .reveal .slide > img.r-stretch.quarto-figure-center {
+      display: block;
+      margin-left: auto;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-left,
+    .reveal .slide > img.r-stretch.quarto-figure-left  {
+      display: block;
+      margin-left: 0;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-right,
+    .reveal .slide > img.r-stretch.quarto-figure-right  {
+      display: block;
+      margin-left: auto;
+      margin-right: 0; 
+    }
+  </style>
+</head>
+<body class="quarto-dark">
+  <div class="reveal">
+    <div class="slides">
+
+<section id="title-slide" class="quarto-title-block center">
+  <h1 class="title">Introduction to Linux and Python</h1>
+  <p class="subtitle">21st Synthesis Imaging Workshop</p>
+
+<div class="quarto-title-authors">
+</div>
+
+</section>
+<section id="how-this-works" class="slide level2">
+<h2>How this works</h2>
+<p>Two types of slides:</p>
+<ul>
+<li><strong>Teaching slides</strong> – read, follow along, ask questions</li>
+<li><strong>Exercise slides</strong> – try it yourself, press <strong>space</strong> to reveal the answer</li>
+</ul>
+<p>Open <code>intro_python_followalong.ipynb</code> and work there.</p>
+</section>
+<section class="slide level2">
+
+</section>
+<section>
+<section id="part-1-data-types" class="title-slide slide level1 section center">
+<h1>Part 1: Data Types</h1>
+
+</section>
+<section id="numbers-int-and-float" class="slide level2">
+<h2>Numbers: <code>int</code> and <code>float</code></h2>
+<p><code>int</code> is a whole number. <code>float</code> is a decimal (64-bit by default).</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="" aria-hidden="true" tabindex="-1"></a>num_antennas <span class="op">=</span> <span class="dv">27</span>       <span class="co"># int</span></span>
+<span id="cb1-2"><a href="" aria-hidden="true" tabindex="-1"></a>frequency_ghz <span class="op">=</span> <span class="fl">1.4</span>     <span class="co"># float</span></span>
+<span id="cb1-3"><a href="" aria-hidden="true" tabindex="-1"></a>flux_jy <span class="op">=</span> <span class="fl">1590.0</span>        <span class="co"># float</span></span>
+<span id="cb1-4"><a href="" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="" aria-hidden="true" tabindex="-1"></a><span class="bu">type</span>(num_antennas)      <span class="co"># &lt;class 'int'&gt;</span></span>
+<span id="cb1-6"><a href="" aria-hidden="true" tabindex="-1"></a><span class="bu">type</span>(frequency_ghz)     <span class="co"># &lt;class 'float'&gt;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Arithmetic works as expected – with one gotcha:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="dv">10</span> <span class="op">/</span> <span class="dv">3</span>     <span class="co"># 3.3333...  always float in Python 3</span></span>
+<span id="cb2-2"><a href="" aria-hidden="true" tabindex="-1"></a><span class="dv">10</span> <span class="op">//</span> <span class="dv">3</span>    <span class="co"># 3          integer (floor) division</span></span>
+<span id="cb2-3"><a href="" aria-hidden="true" tabindex="-1"></a><span class="dv">10</span> <span class="op">%</span> <span class="dv">3</span>     <span class="co"># 1          remainder</span></span>
+<span id="cb2-4"><a href="" aria-hidden="true" tabindex="-1"></a><span class="dv">2</span> <span class="op">**</span> <span class="dv">10</span>    <span class="co"># 1024       exponentiation</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="numbers-scientific-notation-and-floating-point" class="slide level2">
+<h2>Numbers: scientific notation and floating point</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="" aria-hidden="true" tabindex="-1"></a>c <span class="op">=</span> <span class="fl">3e8</span>              <span class="co"># speed of light in m/s</span></span>
+<span id="cb3-2"><a href="" aria-hidden="true" tabindex="-1"></a>nu <span class="op">=</span> <span class="fl">1.4e9</span>           <span class="co"># 1.4 GHz in Hz</span></span>
+<span id="cb3-3"><a href="" aria-hidden="true" tabindex="-1"></a>lam <span class="op">=</span> c <span class="op">/</span> nu         <span class="co"># 0.2143 m</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Gotcha:</strong> floating point is not exact.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="fl">0.1</span> <span class="op">+</span> <span class="fl">0.2</span> <span class="op">==</span> <span class="fl">0.3</span>     <span class="co"># False  (!)</span></span>
+<span id="cb4-2"><a href="" aria-hidden="true" tabindex="-1"></a><span class="fl">0.1</span> <span class="op">+</span> <span class="fl">0.2</span>            <span class="co"># 0.30000000000000004</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Never compare floats with <code>==</code>. Use <code>abs(a - b) &lt; 1e-9</code> or <code>math.isclose()</code>.</p>
+</section>
+<section id="exercise-numbers" class="slide level2 smaller">
+<h2>Exercise: numbers</h2>
+<p>The VLA in its A-configuration has a maximum baseline of 36 km. Compute the angular resolution at 1.4 GHz in arcseconds. Resolution ≈ λ / B (radians). 1 radian = 206265 arcseconds.</p>
+<div class="fragment">
+<div id="b13c7531" class="cell" data-execution_count="1">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="" aria-hidden="true" tabindex="-1"></a>c <span class="op">=</span> <span class="fl">3e8</span></span>
+<span id="cb5-2"><a href="" aria-hidden="true" tabindex="-1"></a>freq_hz <span class="op">=</span> <span class="fl">1.4e9</span></span>
+<span id="cb5-3"><a href="" aria-hidden="true" tabindex="-1"></a>baseline_m <span class="op">=</span> <span class="fl">36e3</span></span>
+<span id="cb5-4"><a href="" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-5"><a href="" aria-hidden="true" tabindex="-1"></a>wavelength_m <span class="op">=</span> c <span class="op">/</span> freq_hz</span>
+<span id="cb5-6"><a href="" aria-hidden="true" tabindex="-1"></a>resolution_rad <span class="op">=</span> wavelength_m <span class="op">/</span> baseline_m</span>
+<span id="cb5-7"><a href="" aria-hidden="true" tabindex="-1"></a>resolution_arcsec <span class="op">=</span> resolution_rad <span class="op">*</span> <span class="dv">206265</span></span>
+<span id="cb5-8"><a href="" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Wavelength:  </span><span class="sc">{</span>wavelength_m<span class="sc">:.4f}</span><span class="ss"> m"</span>)</span>
+<span id="cb5-9"><a href="" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Resolution:  </span><span class="sc">{</span>resolution_arcsec<span class="sc">:.2f}</span><span class="ss"> arcsec"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Wavelength:  0.2143 m
+Resolution:  1.23 arcsec</code></pre>
+</div>
+</div>
+</div>
+</section>
+<section id="exercise-unit-conversion" class="slide level2 smaller">
+<h2>Exercise: unit conversion</h2>
+<p>Convert a flux density of 1590 Jy to milliJansky, and compute the luminosity distance in parsecs for z=0.056 (Cygnus A). Use: d = z * c / H0, H0 = 70 km/s/Mpc, 1 Mpc = 3.086e22 m, 1 pc = 3.086e16 m.</p>
+<div class="fragment">
+<div id="6a9ec354" class="cell" data-execution_count="2">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="" aria-hidden="true" tabindex="-1"></a>flux_jy <span class="op">=</span> <span class="fl">1590.0</span></span>
+<span id="cb7-2"><a href="" aria-hidden="true" tabindex="-1"></a>flux_mjy <span class="op">=</span> flux_jy <span class="op">*</span> <span class="fl">1e3</span></span>
+<span id="cb7-3"><a href="" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Flux: </span><span class="sc">{</span>flux_mjy<span class="sc">:.0f}</span><span class="ss"> mJy"</span>)</span>
+<span id="cb7-4"><a href="" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-5"><a href="" aria-hidden="true" tabindex="-1"></a>z <span class="op">=</span> <span class="fl">0.056</span></span>
+<span id="cb7-6"><a href="" aria-hidden="true" tabindex="-1"></a>H0 <span class="op">=</span> <span class="fl">70e3</span> <span class="op">/</span> <span class="fl">3.086e22</span>     <span class="co"># s^-1</span></span>
+<span id="cb7-7"><a href="" aria-hidden="true" tabindex="-1"></a>c <span class="op">=</span> <span class="fl">3e8</span></span>
+<span id="cb7-8"><a href="" aria-hidden="true" tabindex="-1"></a>d_m <span class="op">=</span> z <span class="op">*</span> c <span class="op">/</span> H0</span>
+<span id="cb7-9"><a href="" aria-hidden="true" tabindex="-1"></a>d_pc <span class="op">=</span> d_m <span class="op">/</span> <span class="fl">3.086e16</span></span>
+<span id="cb7-10"><a href="" aria-hidden="true" tabindex="-1"></a>d_mpc <span class="op">=</span> d_pc <span class="op">/</span> <span class="fl">1e6</span></span>
+<span id="cb7-11"><a href="" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Distance: </span><span class="sc">{</span>d_mpc<span class="sc">:.0f}</span><span class="ss"> Mpc"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Flux: 1590000 mJy
+Distance: 240 Mpc</code></pre>
+</div>
+</div>
+</div>
+</section>
+<section id="strings" class="slide level2">
+<h2>Strings</h2>
+<p>Text enclosed in single or double quotes. Immutable – you cannot change individual characters.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="" aria-hidden="true" tabindex="-1"></a>source <span class="op">=</span> <span class="st">"Cygnus A"</span></span>
+<span id="cb9-2"><a href="" aria-hidden="true" tabindex="-1"></a>band   <span class="op">=</span> <span class="st">'L-band'</span></span>
+<span id="cb9-3"><a href="" aria-hidden="true" tabindex="-1"></a>note   <span class="op">=</span> <span class="st">"Observed on 2024-01-15"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Useful methods:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="" aria-hidden="true" tabindex="-1"></a>source.upper()              <span class="co"># "CYGNUS A"</span></span>
+<span id="cb10-2"><a href="" aria-hidden="true" tabindex="-1"></a>source.lower()              <span class="co"># "cygnus a"</span></span>
+<span id="cb10-3"><a href="" aria-hidden="true" tabindex="-1"></a>source.replace(<span class="st">"A"</span>, <span class="st">"B"</span>)   <span class="co"># "Cygnus B"</span></span>
+<span id="cb10-4"><a href="" aria-hidden="true" tabindex="-1"></a>source.split(<span class="st">" "</span>)           <span class="co"># ["Cygnus", "A"]</span></span>
+<span id="cb10-5"><a href="" aria-hidden="true" tabindex="-1"></a>source.strip()              <span class="co"># removes leading/trailing whitespace</span></span>
+<span id="cb10-6"><a href="" aria-hidden="true" tabindex="-1"></a><span class="bu">len</span>(source)                 <span class="co"># 8</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="strings-f-strings-and-indexing" class="slide level2">
+<h2>Strings: f-strings and indexing</h2>
+<p><strong>f-strings</strong> embed expressions directly in text (Python 3.6+):</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="" aria-hidden="true" tabindex="-1"></a>freq <span class="op">=</span> <span class="fl">1.4</span></span>
+<span id="cb11-2"><a href="" aria-hidden="true" tabindex="-1"></a>flux <span class="op">=</span> <span class="fl">1590.0</span></span>
+<span id="cb11-3"><a href="" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Observing at </span><span class="sc">{</span>freq<span class="sc">}</span><span class="ss"> GHz, flux = </span><span class="sc">{</span>flux<span class="sc">:.1f}</span><span class="ss"> Jy"</span>)</span>
+<span id="cb11-4"><a href="" aria-hidden="true" tabindex="-1"></a><span class="co"># format spec: .1f = 1 decimal place, .3e = scientific notation</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Indexing</strong> – 0-based, negative counts from the end:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="" aria-hidden="true" tabindex="-1"></a>source <span class="op">=</span> <span class="st">"Cygnus A"</span></span>
+<span id="cb12-2"><a href="" aria-hidden="true" tabindex="-1"></a>source[<span class="dv">0</span>]     <span class="co"># "C"</span></span>
+<span id="cb12-3"><a href="" aria-hidden="true" tabindex="-1"></a>source[<span class="op">-</span><span class="dv">1</span>]    <span class="co"># "A"</span></span>
+<span id="cb12-4"><a href="" aria-hidden="true" tabindex="-1"></a>source[<span class="dv">0</span>:<span class="dv">6</span>]   <span class="co"># "Cygnus"   (start:stop, stop not included)</span></span>
+<span id="cb12-5"><a href="" aria-hidden="true" tabindex="-1"></a>source[::<span class="dv">2</span>]   <span class="co"># "ynsA"     (every 2nd character)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Gotcha:</strong> <code>source[0] = "c"</code> raises <code>TypeError</code> – strings are immutable.</p>
+</section>
+<section id="exercise-strings" class="slide level2 smaller">
+<h2>Exercise: strings</h2>
+<p>A FITS header returns the source name as <code>"  cyg_a  "</code> (messy). Clean it: strip whitespace, replace underscore with space, apply title case. Then print how many characters the clean name has.</p>
+<div class="fragment">
+<div id="72eeaf02" class="cell" data-execution_count="3">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="" aria-hidden="true" tabindex="-1"></a>raw <span class="op">=</span> <span class="st">"  cyg_a  "</span></span>
+<span id="cb13-2"><a href="" aria-hidden="true" tabindex="-1"></a>clean <span class="op">=</span> raw.strip().replace(<span class="st">"_"</span>, <span class="st">" "</span>).title()</span>
+<span id="cb13-3"><a href="" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Clean name: '</span><span class="sc">{</span>clean<span class="sc">}</span><span class="ss">'"</span>)</span>
+<span id="cb13-4"><a href="" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Length: </span><span class="sc">{</span><span class="bu">len</span>(clean)<span class="sc">}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Clean name: 'Cyg A'
+Length: 5</code></pre>
+</div>
+</div>
+</div>
+</section>
+<section id="exercise-f-strings" class="slide level2 smaller">
+<h2>Exercise: f-strings</h2>
+<p>Format and print a table header + one row for Cygnus A. Fields: source name (15 chars wide), RA (8.4f), Dec (8.4f), flux (8.1f Jy).</p>
+<div class="fragment">
+<div id="d789737e" class="cell" data-execution_count="4">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="" aria-hidden="true" tabindex="-1"></a>name <span class="op">=</span> <span class="st">"Cygnus A"</span></span>
+<span id="cb15-2"><a href="" aria-hidden="true" tabindex="-1"></a>ra   <span class="op">=</span> <span class="fl">299.8681</span></span>
+<span id="cb15-3"><a href="" aria-hidden="true" tabindex="-1"></a>dec  <span class="op">=</span>  <span class="fl">40.7339</span></span>
+<span id="cb15-4"><a href="" aria-hidden="true" tabindex="-1"></a>flux <span class="op">=</span> <span class="fl">1590.0</span></span>
+<span id="cb15-5"><a href="" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-6"><a href="" aria-hidden="true" tabindex="-1"></a>header <span class="op">=</span> <span class="ss">f"</span><span class="sc">{</span><span class="st">'Source'</span><span class="sc">:&lt;15}</span><span class="ss"> </span><span class="sc">{</span><span class="st">'RA'</span><span class="sc">:&gt;8}</span><span class="ss"> </span><span class="sc">{</span><span class="st">'Dec'</span><span class="sc">:&gt;8}</span><span class="ss"> </span><span class="sc">{</span><span class="st">'Flux'</span><span class="sc">:&gt;10}</span><span class="ss">"</span></span>
+<span id="cb15-7"><a href="" aria-hidden="true" tabindex="-1"></a>row    <span class="op">=</span> <span class="ss">f"</span><span class="sc">{</span>name<span class="sc">:&lt;15}</span><span class="ss"> </span><span class="sc">{</span>ra<span class="sc">:8.4f}</span><span class="ss"> </span><span class="sc">{</span>dec<span class="sc">:8.4f}</span><span class="ss"> </span><span class="sc">{</span>flux<span class="sc">:&gt;9.1f}</span><span class="ss"> Jy"</span></span>
+<span id="cb15-8"><a href="" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(header)</span>
+<span id="cb15-9"><a href="" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"-"</span> <span class="op">*</span> <span class="bu">len</span>(header))</span>
+<span id="cb15-10"><a href="" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(row)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Source                RA      Dec       Flux
+--------------------------------------------
+Cygnus A        299.8681  40.7339    1590.0 Jy</code></pre>
+</div>
+</div>
+</div>
+</section>
+<section id="bool-and-none" class="slide level2">
+<h2><code>bool</code> and <code>None</code></h2>
+<p><code>bool</code> has exactly two values: <code>True</code> and <code>False</code>. Produced by comparisons and used in conditionals.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="" aria-hidden="true" tabindex="-1"></a>flux <span class="op">=</span> <span class="fl">1590.0</span></span>
+<span id="cb17-2"><a href="" aria-hidden="true" tabindex="-1"></a>flux <span class="op">&gt;</span> <span class="dv">1000</span>       <span class="co"># True</span></span>
+<span id="cb17-3"><a href="" aria-hidden="true" tabindex="-1"></a>flux <span class="op">==</span> <span class="dv">0</span>         <span class="co"># False</span></span>
+<span id="cb17-4"><a href="" aria-hidden="true" tabindex="-1"></a>flux <span class="op">!=</span> <span class="dv">0</span>         <span class="co"># True</span></span>
+<span id="cb17-5"><a href="" aria-hidden="true" tabindex="-1"></a><span class="dv">1000</span> <span class="op">&lt;=</span> flux      <span class="co"># True</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Truthiness</strong> – other types behave as bool in conditionals:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="bu">bool</span>(<span class="dv">0</span>)    <span class="co"># False      bool(1)      # True</span></span>
+<span id="cb18-2"><a href="" aria-hidden="true" tabindex="-1"></a><span class="bu">bool</span>(<span class="st">""</span>)   <span class="co"># False      bool("hi")   # True</span></span>
+<span id="cb18-3"><a href="" aria-hidden="true" tabindex="-1"></a><span class="bu">bool</span>([])   <span class="co"># False      bool([1,2])  # True</span></span>
+<span id="cb18-4"><a href="" aria-hidden="true" tabindex="-1"></a><span class="bu">bool</span>(<span class="va">None</span>) <span class="co"># False</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><code>None</code> means “no value” – not zero, not empty, just absent. A function with no <code>return</code> returns <code>None</code>.</p>
+</section>
+<section id="lists" class="slide level2">
+<h2>Lists</h2>
+<p>Ordered, mutable sequence. Can hold mixed types.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="" aria-hidden="true" tabindex="-1"></a>sources <span class="op">=</span> [<span class="st">"Cygnus A"</span>, <span class="st">"Cas A"</span>, <span class="st">"Vir A"</span>, <span class="st">"Cen A"</span>]</span>
+<span id="cb19-2"><a href="" aria-hidden="true" tabindex="-1"></a>fluxes  <span class="op">=</span> [<span class="fl">1590.0</span>, <span class="fl">2720.0</span>, <span class="fl">861.0</span>, <span class="fl">1350.0</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Indexing and slicing:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="" aria-hidden="true" tabindex="-1"></a>sources[<span class="dv">0</span>]      <span class="co"># "Cygnus A"</span></span>
+<span id="cb20-2"><a href="" aria-hidden="true" tabindex="-1"></a>sources[<span class="op">-</span><span class="dv">1</span>]     <span class="co"># "Cen A"</span></span>
+<span id="cb20-3"><a href="" aria-hidden="true" tabindex="-1"></a>sources[<span class="dv">1</span>:<span class="dv">3</span>]    <span class="co"># ["Cas A", "Vir A"]</span></span>
+<span id="cb20-4"><a href="" aria-hidden="true" tabindex="-1"></a><span class="bu">len</span>(sources)    <span class="co"># 4</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Modifying:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="" aria-hidden="true" tabindex="-1"></a>sources.append(<span class="st">"3C 273"</span>)    <span class="co"># add to end</span></span>
+<span id="cb21-2"><a href="" aria-hidden="true" tabindex="-1"></a>sources.remove(<span class="st">"Vir A"</span>)     <span class="co"># remove by value</span></span>
+<span id="cb21-3"><a href="" aria-hidden="true" tabindex="-1"></a>sources[<span class="dv">0</span>] <span class="op">=</span> <span class="st">"3C 405"</span>       <span class="co"># overwrite by index</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="lists-the-copy-gotcha" class="slide level2">
+<h2>Lists: the copy gotcha</h2>
+<p><strong>Gotcha:</strong> assigning a list does not copy it. Both variables point to the same object.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="" aria-hidden="true" tabindex="-1"></a>a <span class="op">=</span> [<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>]</span>
+<span id="cb22-2"><a href="" aria-hidden="true" tabindex="-1"></a>b <span class="op">=</span> a           <span class="co"># b is just another name for the same list</span></span>
+<span id="cb22-3"><a href="" aria-hidden="true" tabindex="-1"></a>b.append(<span class="dv">4</span>)</span>
+<span id="cb22-4"><a href="" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(a)        <span class="co"># [1, 2, 3, 4]  -- a changed!</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>To make an independent copy:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="" aria-hidden="true" tabindex="-1"></a>b <span class="op">=</span> a.copy()    <span class="co"># shallow copy</span></span>
+<span id="cb23-2"><a href="" aria-hidden="true" tabindex="-1"></a>b <span class="op">=</span> <span class="bu">list</span>(a)     <span class="co"># also works</span></span>
+<span id="cb23-3"><a href="" aria-hidden="true" tabindex="-1"></a>b <span class="op">=</span> a[:]        <span class="co"># also works</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>This matters when you pass a list to a function and don’t want the original modified.</p>
+</section>
+<section id="exercise-lists" class="slide level2 smaller">
+<h2>Exercise: lists</h2>
+<p>You have flux densities (Jy) for ten sources. Some are flagged with -1. Build a new list containing only the valid (positive) fluxes, then print the count, mean, and brightest source.</p>
+<div class="fragment">
+<div id="85c108bf" class="cell" data-execution_count="5">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a href="" aria-hidden="true" tabindex="-1"></a>fluxes_raw <span class="op">=</span> [<span class="fl">1590.0</span>, <span class="op">-</span><span class="dv">1</span>, <span class="fl">2720.0</span>, <span class="fl">861.0</span>, <span class="op">-</span><span class="dv">1</span>, <span class="fl">14.9</span>, <span class="fl">3420.0</span>, <span class="op">-</span><span class="dv">1</span>, <span class="fl">227.0</span>, <span class="fl">540.0</span>]</span>
+<span id="cb24-2"><a href="" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-3"><a href="" aria-hidden="true" tabindex="-1"></a>valid <span class="op">=</span> []</span>
+<span id="cb24-4"><a href="" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> f <span class="kw">in</span> fluxes_raw:</span>
+<span id="cb24-5"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> f <span class="op">&gt;</span> <span class="dv">0</span>:</span>
+<span id="cb24-6"><a href="" aria-hidden="true" tabindex="-1"></a>        valid.append(f)</span>
+<span id="cb24-7"><a href="" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-8"><a href="" aria-hidden="true" tabindex="-1"></a>mean <span class="op">=</span> <span class="bu">sum</span>(valid) <span class="op">/</span> <span class="bu">len</span>(valid)</span>
+<span id="cb24-9"><a href="" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Valid sources: </span><span class="sc">{</span><span class="bu">len</span>(valid)<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb24-10"><a href="" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Mean flux:     </span><span class="sc">{</span>mean<span class="sc">:.1f}</span><span class="ss"> Jy"</span>)</span>
+<span id="cb24-11"><a href="" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Brightest:     </span><span class="sc">{</span><span class="bu">max</span>(valid)<span class="sc">:.1f}</span><span class="ss"> Jy"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Valid sources: 7
+Mean flux:     1339.0 Jy
+Brightest:     3420.0 Jy</code></pre>
+</div>
+</div>
+</div>
+</section>
+<section id="tuples" class="slide level2">
+<h2>Tuples</h2>
+<p>Like a list, but <strong>immutable</strong> – cannot be changed after creation. Use tuples for things that should not change: coordinates, RGB values, fixed parameters.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb26"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb26-1"><a href="" aria-hidden="true" tabindex="-1"></a>cygnus_a <span class="op">=</span> (<span class="fl">299.868</span>, <span class="fl">40.734</span>)    <span class="co"># (RA, Dec) degrees</span></span>
+<span id="cb26-2"><a href="" aria-hidden="true" tabindex="-1"></a>ra, dec <span class="op">=</span> cygnus_a              <span class="co"># unpacking</span></span>
+<span id="cb26-3"><a href="" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-4"><a href="" aria-hidden="true" tabindex="-1"></a><span class="co"># can also unpack in a loop</span></span>
+<span id="cb26-5"><a href="" aria-hidden="true" tabindex="-1"></a>sources <span class="op">=</span> [(<span class="st">"Cygnus A"</span>, <span class="fl">299.868</span>, <span class="fl">40.734</span>),</span>
+<span id="cb26-6"><a href="" aria-hidden="true" tabindex="-1"></a>           (<span class="st">"Cas A"</span>,    <span class="fl">350.850</span>, <span class="fl">58.815</span>)]</span>
+<span id="cb26-7"><a href="" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> name, ra, dec <span class="kw">in</span> sources:</span>
+<span id="cb26-8"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>name<span class="sc">}</span><span class="ss">: RA=</span><span class="sc">{</span>ra<span class="sc">:.3f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Gotcha:</strong> single-element tuple needs a trailing comma.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb27"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a href="" aria-hidden="true" tabindex="-1"></a>t <span class="op">=</span> (<span class="fl">1.4</span>)     <span class="co"># this is just the number 1.4</span></span>
+<span id="cb27-2"><a href="" aria-hidden="true" tabindex="-1"></a>t <span class="op">=</span> (<span class="fl">1.4</span>,)    <span class="co"># this is a tuple with one element</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="dictionaries" class="slide level2">
+<h2>Dictionaries</h2>
+<p>Key-value store. Keys are unique. As of Python 3.7, insertion order is preserved.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb28"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb28-1"><a href="" aria-hidden="true" tabindex="-1"></a>source <span class="op">=</span> {</span>
+<span id="cb28-2"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="st">"name"</span>:    <span class="st">"Cygnus A"</span>,</span>
+<span id="cb28-3"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="st">"ra_deg"</span>:  <span class="fl">299.868</span>,</span>
+<span id="cb28-4"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="st">"flux_jy"</span>: <span class="fl">1590.0</span>,</span>
+<span id="cb28-5"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="st">"band"</span>:    <span class="st">"L"</span></span>
+<span id="cb28-6"><a href="" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb28-7"><a href="" aria-hidden="true" tabindex="-1"></a>source[<span class="st">"flux_jy"</span>]               <span class="co"># 1590.0</span></span>
+<span id="cb28-8"><a href="" aria-hidden="true" tabindex="-1"></a>source[<span class="st">"redshift"</span>] <span class="op">=</span> <span class="fl">0.056</span>      <span class="co"># add new key</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Gotcha:</strong> accessing a missing key raises <code>KeyError</code>. Use <code>.get()</code> for a safe default.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb29"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb29-1"><a href="" aria-hidden="true" tabindex="-1"></a>source[<span class="st">"distance"</span>]              <span class="co"># KeyError!</span></span>
+<span id="cb29-2"><a href="" aria-hidden="true" tabindex="-1"></a>source.get(<span class="st">"distance"</span>, <span class="va">None</span>)    <span class="co"># None  (no error)</span></span>
+<span id="cb29-3"><a href="" aria-hidden="true" tabindex="-1"></a>source.get(<span class="st">"distance"</span>, <span class="fl">0.0</span>)     <span class="co"># 0.0</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="exercise-dictionaries" class="slide level2 smaller">
+<h2>Exercise: dictionaries</h2>
+<p>Build a dict for one observation run. Compute the total integration time in hours from <code>n_scans</code> and <code>scan_duration_s</code>. Add it as a new key, then print all keys and values.</p>
+<div class="fragment">
+<div id="661b94c3" class="cell" data-execution_count="6">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb30-1"><a href="" aria-hidden="true" tabindex="-1"></a>obs <span class="op">=</span> {</span>
+<span id="cb30-2"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="st">"source"</span>:         <span class="st">"Cygnus A"</span>,</span>
+<span id="cb30-3"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="st">"telescope"</span>:      <span class="st">"VLA"</span>,</span>
+<span id="cb30-4"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="st">"freq_ghz"</span>:       <span class="fl">1.4</span>,</span>
+<span id="cb30-5"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="st">"n_scans"</span>:        <span class="dv">12</span>,</span>
+<span id="cb30-6"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="st">"scan_duration_s"</span>: <span class="dv">300</span></span>
+<span id="cb30-7"><a href="" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb30-8"><a href="" aria-hidden="true" tabindex="-1"></a>obs[<span class="st">"total_time_hr"</span>] <span class="op">=</span> (obs[<span class="st">"n_scans"</span>] <span class="op">*</span> obs[<span class="st">"scan_duration_s"</span>]) <span class="op">/</span> <span class="dv">3600</span></span>
+<span id="cb30-9"><a href="" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb30-10"><a href="" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> key, val <span class="kw">in</span> obs.items():</span>
+<span id="cb30-11"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"  </span><span class="sc">{</span>key<span class="sc">:&lt;20}</span><span class="ss">: </span><span class="sc">{</span>val<span class="sc">}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  source              : Cygnus A
+  telescope           : VLA
+  freq_ghz            : 1.4
+  n_scans             : 12
+  scan_duration_s     : 300
+  total_time_hr       : 1.0</code></pre>
+</div>
+</div>
+</div>
+</section>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="part-2-conditionals" class="title-slide slide level1 section center">
+<h1>Part 2: Conditionals</h1>
+
+</section>
+<section id="if-elif-else" class="slide level2">
+<h2>if / elif / else</h2>
+<p>Run a block of code only when a condition is true. Indentation defines the block – Python has no braces.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb32"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb32-1"><a href="" aria-hidden="true" tabindex="-1"></a>flux <span class="op">=</span> <span class="fl">1590.0</span></span>
+<span id="cb32-2"><a href="" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb32-3"><a href="" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> flux <span class="op">&gt;</span> <span class="dv">1000</span>:</span>
+<span id="cb32-4"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"bright source"</span>)</span>
+<span id="cb32-5"><a href="" aria-hidden="true" tabindex="-1"></a><span class="cf">elif</span> flux <span class="op">&gt;</span> <span class="dv">100</span>:</span>
+<span id="cb32-6"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"moderate source"</span>)</span>
+<span id="cb32-7"><a href="" aria-hidden="true" tabindex="-1"></a><span class="cf">elif</span> flux <span class="op">&gt;</span> <span class="dv">10</span>:</span>
+<span id="cb32-8"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"faint source"</span>)</span>
+<span id="cb32-9"><a href="" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span>:</span>
+<span id="cb32-10"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"very faint -- may need longer integration"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li>Only the <strong>first</strong> matching branch runs.</li>
+<li><code>elif</code> and <code>else</code> are optional.</li>
+</ul>
+</section>
+<section id="combining-conditions" class="slide level2">
+<h2>Combining conditions</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb33"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb33-1"><a href="" aria-hidden="true" tabindex="-1"></a>freq  <span class="op">=</span> <span class="fl">1.4</span></span>
+<span id="cb33-2"><a href="" aria-hidden="true" tabindex="-1"></a>flux  <span class="op">=</span> <span class="fl">1590.0</span></span>
+<span id="cb33-3"><a href="" aria-hidden="true" tabindex="-1"></a>flagged <span class="op">=</span> <span class="va">False</span></span>
+<span id="cb33-4"><a href="" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb33-5"><a href="" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> freq <span class="op">&gt;</span> <span class="fl">1.0</span> <span class="kw">and</span> flux <span class="op">&gt;</span> <span class="dv">500</span> <span class="kw">and</span> <span class="kw">not</span> flagged:</span>
+<span id="cb33-6"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"good bright L-band source"</span>)</span>
+<span id="cb33-7"><a href="" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb33-8"><a href="" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> flux <span class="op">&lt;</span> <span class="dv">10</span> <span class="kw">or</span> flux <span class="op">&gt;</span> <span class="dv">5000</span>:</span>
+<span id="cb33-9"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"flux is outside typical range"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Short-circuit evaluation:</strong> <code>and</code> stops at the first <code>False</code>, <code>or</code> stops at the first <code>True</code>. Useful for guarding against bad values:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb34"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb34-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> data <span class="kw">is</span> <span class="kw">not</span> <span class="va">None</span> <span class="kw">and</span> <span class="bu">len</span>(data) <span class="op">&gt;</span> <span class="dv">0</span>:</span>
+<span id="cb34-2"><a href="" aria-hidden="true" tabindex="-1"></a>    process(data)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="exercise-conditionals" class="slide level2 smaller">
+<h2>Exercise: conditionals</h2>
+<p>Classify a source by spectral index alpha. Steep: alpha &lt; -1.0. Normal: -1.0 to -0.5. Flat or inverted: alpha &gt;= -0.5. Test it for alpha = -0.7, -1.3, and 0.1.</p>
+<div class="fragment">
+<div id="0e86d559" class="cell" data-execution_count="7">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb35-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> classify_spectrum(alpha):</span>
+<span id="cb35-2"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> alpha <span class="op">&lt;</span> <span class="op">-</span><span class="fl">1.0</span>:</span>
+<span id="cb35-3"><a href="" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="st">"steep"</span></span>
+<span id="cb35-4"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="cf">elif</span> alpha <span class="op">&lt;</span> <span class="op">-</span><span class="fl">0.5</span>:</span>
+<span id="cb35-5"><a href="" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="st">"normal"</span></span>
+<span id="cb35-6"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="cf">else</span>:</span>
+<span id="cb35-7"><a href="" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="st">"flat/inverted"</span></span>
+<span id="cb35-8"><a href="" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb35-9"><a href="" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> alpha <span class="kw">in</span> [<span class="op">-</span><span class="fl">0.7</span>, <span class="op">-</span><span class="fl">1.3</span>, <span class="fl">0.1</span>]:</span>
+<span id="cb35-10"><a href="" aria-hidden="true" tabindex="-1"></a>    cls <span class="op">=</span> classify_spectrum(alpha)</span>
+<span id="cb35-11"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"alpha = </span><span class="sc">{</span>alpha<span class="sc">:+.1f}</span><span class="ss">  -&gt;  </span><span class="sc">{</span>cls<span class="sc">}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>alpha = -0.7  -&gt;  normal
+alpha = -1.3  -&gt;  steep
+alpha = +0.1  -&gt;  flat/inverted</code></pre>
+</div>
+</div>
+</div>
+</section>
+<section id="exercise-flagging-bad-data" class="slide level2 smaller">
+<h2>Exercise: flagging bad data</h2>
+<p>You receive a list of (channel, amplitude) pairs. Flag any channel where the amplitude is more than 5x the median of all amplitudes. Print each channel and whether it is flagged.</p>
+<div class="fragment">
+<div id="33c4844a" class="cell" data-execution_count="8">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb37-1"><a href="" aria-hidden="true" tabindex="-1"></a>channels <span class="op">=</span> [(<span class="dv">0</span>, <span class="fl">0.12</span>), (<span class="dv">1</span>, <span class="fl">0.15</span>), (<span class="dv">2</span>, <span class="fl">0.87</span>), (<span class="dv">3</span>, <span class="fl">0.11</span>),</span>
+<span id="cb37-2"><a href="" aria-hidden="true" tabindex="-1"></a>            (<span class="dv">4</span>, <span class="fl">0.13</span>), (<span class="dv">5</span>, <span class="fl">3.90</span>), (<span class="dv">6</span>, <span class="fl">0.14</span>), (<span class="dv">7</span>, <span class="fl">0.10</span>)]</span>
+<span id="cb37-3"><a href="" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb37-4"><a href="" aria-hidden="true" tabindex="-1"></a>amplitudes <span class="op">=</span> [amp <span class="cf">for</span> _, amp <span class="kw">in</span> channels]</span>
+<span id="cb37-5"><a href="" aria-hidden="true" tabindex="-1"></a>median_amp <span class="op">=</span> <span class="bu">sorted</span>(amplitudes)[<span class="bu">len</span>(amplitudes) <span class="op">//</span> <span class="dv">2</span>]</span>
+<span id="cb37-6"><a href="" aria-hidden="true" tabindex="-1"></a>threshold  <span class="op">=</span> <span class="dv">5</span> <span class="op">*</span> median_amp</span>
+<span id="cb37-7"><a href="" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb37-8"><a href="" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> ch, amp <span class="kw">in</span> channels:</span>
+<span id="cb37-9"><a href="" aria-hidden="true" tabindex="-1"></a>    status <span class="op">=</span> <span class="st">"FLAGGED"</span> <span class="cf">if</span> amp <span class="op">&gt;</span> threshold <span class="cf">else</span> <span class="st">"ok"</span></span>
+<span id="cb37-10"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"  channel </span><span class="sc">{</span>ch<span class="sc">}</span><span class="ss">: </span><span class="sc">{</span>amp<span class="sc">:.2f}</span><span class="ss">  </span><span class="sc">{</span>status<span class="sc">}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  channel 0: 0.12  ok
+  channel 1: 0.15  ok
+  channel 2: 0.87  FLAGGED
+  channel 3: 0.11  ok
+  channel 4: 0.13  ok
+  channel 5: 3.90  FLAGGED
+  channel 6: 0.14  ok
+  channel 7: 0.10  ok</code></pre>
+</div>
+</div>
+</div>
+</section>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="part-3-loops" class="title-slide slide level1 section center">
+<h1>Part 3: Loops</h1>
+
+</section>
+<section id="for-loops" class="slide level2">
+<h2><code>for</code> loops</h2>
+<p>Repeat code for each item in a sequence.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb39"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb39-1"><a href="" aria-hidden="true" tabindex="-1"></a>sources <span class="op">=</span> [<span class="st">"Cygnus A"</span>, <span class="st">"Cas A"</span>, <span class="st">"Vir A"</span>]</span>
+<span id="cb39-2"><a href="" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb39-3"><a href="" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> source <span class="kw">in</span> sources:</span>
+<span id="cb39-4"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(source)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><code>range()</code> generates integer sequences:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb40"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb40-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">5</span>):          <span class="co"># 0 1 2 3 4</span></span>
+<span id="cb40-2"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(i)</span>
+<span id="cb40-3"><a href="" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb40-4"><a href="" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">2</span>, <span class="dv">10</span>, <span class="dv">2</span>):   <span class="co"># 2 4 6 8</span></span>
+<span id="cb40-5"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(i)</span>
+<span id="cb40-6"><a href="" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb40-7"><a href="" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">9</span>, <span class="dv">0</span>, <span class="op">-</span><span class="dv">1</span>):   <span class="co"># count down</span></span>
+<span id="cb40-8"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(i)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="enumerate-and-zip" class="slide level2">
+<h2><code>enumerate</code> and <code>zip</code></h2>
+<p><code>enumerate</code> gives the index alongside each value:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb41"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb41-1"><a href="" aria-hidden="true" tabindex="-1"></a>sources <span class="op">=</span> [<span class="st">"Cygnus A"</span>, <span class="st">"Cas A"</span>, <span class="st">"Vir A"</span>]</span>
+<span id="cb41-2"><a href="" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb41-3"><a href="" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i, name <span class="kw">in</span> <span class="bu">enumerate</span>(sources):</span>
+<span id="cb41-4"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>i<span class="sc">}</span><span class="ss">: </span><span class="sc">{</span>name<span class="sc">}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><code>zip</code> pairs two sequences element by element:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb42"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb42-1"><a href="" aria-hidden="true" tabindex="-1"></a>names  <span class="op">=</span> [<span class="st">"Cygnus A"</span>, <span class="st">"Cas A"</span>, <span class="st">"Vir A"</span>]</span>
+<span id="cb42-2"><a href="" aria-hidden="true" tabindex="-1"></a>fluxes <span class="op">=</span> [<span class="fl">1590.0</span>, <span class="fl">2720.0</span>, <span class="fl">861.0</span>]</span>
+<span id="cb42-3"><a href="" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb42-4"><a href="" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> name, flux <span class="kw">in</span> <span class="bu">zip</span>(names, fluxes):</span>
+<span id="cb42-5"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>name<span class="sc">}</span><span class="ss">: </span><span class="sc">{</span>flux<span class="sc">:.1f}</span><span class="ss"> Jy"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><code>zip</code> stops at the shorter sequence. Use <code>itertools.zip_longest</code> to pad instead.</p>
+</section>
+<section id="while-loops" class="slide level2">
+<h2><code>while</code> loops</h2>
+<p>Keep looping while a condition is true. Use when you don’t know in advance how many steps are needed.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb43"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb43-1"><a href="" aria-hidden="true" tabindex="-1"></a>gain_error <span class="op">=</span> <span class="fl">1.0</span></span>
+<span id="cb43-2"><a href="" aria-hidden="true" tabindex="-1"></a>n_iter <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb43-3"><a href="" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb43-4"><a href="" aria-hidden="true" tabindex="-1"></a><span class="cf">while</span> gain_error <span class="op">&gt;</span> <span class="fl">0.001</span>:</span>
+<span id="cb43-5"><a href="" aria-hidden="true" tabindex="-1"></a>    gain_error <span class="op">*=</span> <span class="fl">0.6</span>       <span class="co"># simulated convergence</span></span>
+<span id="cb43-6"><a href="" aria-hidden="true" tabindex="-1"></a>    n_iter <span class="op">+=</span> <span class="dv">1</span></span>
+<span id="cb43-7"><a href="" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb43-8"><a href="" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Converged in </span><span class="sc">{</span>n_iter<span class="sc">}</span><span class="ss"> iterations"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Gotcha:</strong> if the condition never becomes <code>False</code>, the loop runs forever. Always make sure something in the loop changes the condition.</p>
+</section>
+<section id="break-and-continue" class="slide level2">
+<h2><code>break</code> and <code>continue</code></h2>
+<p><code>break</code> exits the loop immediately. <code>continue</code> skips the rest of the current iteration.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb44"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb44-1"><a href="" aria-hidden="true" tabindex="-1"></a>fluxes <span class="op">=</span> [<span class="fl">120.0</span>, <span class="op">-</span><span class="fl">99.0</span>, <span class="fl">880.0</span>, <span class="op">-</span><span class="fl">99.0</span>, <span class="fl">310.0</span>]</span>
+<span id="cb44-2"><a href="" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb44-3"><a href="" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> f <span class="kw">in</span> fluxes:</span>
+<span id="cb44-4"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> f <span class="op">==</span> <span class="op">-</span><span class="fl">99.0</span>:      <span class="co"># flagged sentinel value</span></span>
+<span id="cb44-5"><a href="" aria-hidden="true" tabindex="-1"></a>        <span class="cf">continue</span></span>
+<span id="cb44-6"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>f<span class="sc">:.1f}</span><span class="ss"> Jy"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb45"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb45-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> channel <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1000</span>):</span>
+<span id="cb45-2"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> rfi_detected(channel):</span>
+<span id="cb45-3"><a href="" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="ss">f"RFI at channel </span><span class="sc">{</span>channel<span class="sc">}</span><span class="ss">, stopping scan"</span>)</span>
+<span id="cb45-4"><a href="" aria-hidden="true" tabindex="-1"></a>        <span class="cf">break</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="exercise-loops" class="slide level2 smaller">
+<h2>Exercise: loops</h2>
+<p>Compute the flux at 3 GHz and 8 GHz for each source using S(nu) = S0 * (nu/nu0)^alpha. Use nu0 = 1.4 GHz. Print a formatted table.</p>
+<div class="fragment">
+<div id="38d78182" class="cell" data-execution_count="9">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb46"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb46-1"><a href="" aria-hidden="true" tabindex="-1"></a>sources <span class="op">=</span> [(<span class="st">"Cygnus A"</span>, <span class="fl">1590.0</span>, <span class="op">-</span><span class="fl">0.70</span>),</span>
+<span id="cb46-2"><a href="" aria-hidden="true" tabindex="-1"></a>           (<span class="st">"Cas A"</span>,    <span class="fl">2720.0</span>, <span class="op">-</span><span class="fl">0.77</span>),</span>
+<span id="cb46-3"><a href="" aria-hidden="true" tabindex="-1"></a>           (<span class="st">"Vir A"</span>,     <span class="fl">861.0</span>, <span class="op">-</span><span class="fl">0.86</span>)]</span>
+<span id="cb46-4"><a href="" aria-hidden="true" tabindex="-1"></a>nu0 <span class="op">=</span> <span class="fl">1.4</span></span>
+<span id="cb46-5"><a href="" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb46-6"><a href="" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span><span class="st">'Source'</span><span class="sc">:&lt;12}</span><span class="ss"> </span><span class="sc">{</span><span class="st">'S(3GHz)'</span><span class="sc">:&gt;9}</span><span class="ss"> </span><span class="sc">{</span><span class="st">'S(8GHz)'</span><span class="sc">:&gt;9}</span><span class="ss">"</span>)</span>
+<span id="cb46-7"><a href="" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"-"</span> <span class="op">*</span> <span class="dv">32</span>)</span>
+<span id="cb46-8"><a href="" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> name, s0, alpha <span class="kw">in</span> sources:</span>
+<span id="cb46-9"><a href="" aria-hidden="true" tabindex="-1"></a>    s3 <span class="op">=</span> s0 <span class="op">*</span> (<span class="fl">3.0</span> <span class="op">/</span> nu0) <span class="op">**</span> alpha</span>
+<span id="cb46-10"><a href="" aria-hidden="true" tabindex="-1"></a>    s8 <span class="op">=</span> s0 <span class="op">*</span> (<span class="fl">8.0</span> <span class="op">/</span> nu0) <span class="op">**</span> alpha</span>
+<span id="cb46-11"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>name<span class="sc">:&lt;12}</span><span class="ss"> </span><span class="sc">{</span>s3<span class="sc">:&gt;8.1f}</span><span class="ss">J </span><span class="sc">{</span>s8<span class="sc">:&gt;8.1f}</span><span class="ss">J"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Source         S(3GHz)   S(8GHz)
+--------------------------------
+Cygnus A        932.6J    469.4J
+Cas A          1512.5J    710.7J
+Vir A           447.0J    192.3J</code></pre>
+</div>
+</div>
+</div>
+</section>
+<section id="exercise-convergence-loop" class="slide level2 smaller">
+<h2>Exercise: convergence loop</h2>
+<p>Simulate a self-calibration gain solver. Start with gain error = 1.0. Each iteration, the error reduces by a random factor between 0.4 and 0.8. Stop when error &lt; 0.01 or after 50 iterations. Print convergence history.</p>
+<div class="fragment">
+<div id="18344688" class="cell" data-execution_count="10">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb48"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb48-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> random</span>
+<span id="cb48-2"><a href="" aria-hidden="true" tabindex="-1"></a>random.seed(<span class="dv">42</span>)</span>
+<span id="cb48-3"><a href="" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb48-4"><a href="" aria-hidden="true" tabindex="-1"></a>error <span class="op">=</span> <span class="fl">1.0</span></span>
+<span id="cb48-5"><a href="" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">50</span>):</span>
+<span id="cb48-6"><a href="" aria-hidden="true" tabindex="-1"></a>    factor <span class="op">=</span> random.uniform(<span class="fl">0.4</span>, <span class="fl">0.8</span>)</span>
+<span id="cb48-7"><a href="" aria-hidden="true" tabindex="-1"></a>    error <span class="op">*=</span> factor</span>
+<span id="cb48-8"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"  iter </span><span class="sc">{</span>i<span class="op">+</span><span class="dv">1</span><span class="sc">:2d}</span><span class="ss">: gain error = </span><span class="sc">{</span>error<span class="sc">:.5f}</span><span class="ss">"</span>)</span>
+<span id="cb48-9"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> error <span class="op">&lt;</span> <span class="fl">0.01</span>:</span>
+<span id="cb48-10"><a href="" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="ss">f"Converged at iteration </span><span class="sc">{</span>i<span class="op">+</span><span class="dv">1</span><span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb48-11"><a href="" aria-hidden="true" tabindex="-1"></a>        <span class="cf">break</span></span>
+<span id="cb48-12"><a href="" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span>:</span>
+<span id="cb48-13"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"Did not converge in 50 iterations"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  iter  1: gain error = 0.65577
+  iter  2: gain error = 0.26887
+  iter  3: gain error = 0.13713
+  iter  4: gain error = 0.06709
+  iter  5: gain error = 0.04660
+  iter  6: gain error = 0.03126
+  iter  7: gain error = 0.02366
+  iter  8: gain error = 0.01029
+  iter  9: gain error = 0.00585
+Converged at iteration 9</code></pre>
+</div>
+</div>
+</div>
+</section>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="part-4-functions" class="title-slide slide level1 section center">
+<h1>Part 4: Functions</h1>
+
+</section>
+<section id="why-write-functions" class="slide level2">
+<h2>Why write functions?</h2>
+<p>Functions let you name a computation and reuse it without repeating code.</p>
+<p>Without a function:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb50"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb50-1"><a href="" aria-hidden="true" tabindex="-1"></a>flux1 <span class="op">=</span> <span class="fl">1590.0</span> <span class="op">*</span> (<span class="fl">3.0</span> <span class="op">/</span> <span class="fl">1.4</span>) <span class="op">**</span> (<span class="op">-</span><span class="fl">0.7</span>)</span>
+<span id="cb50-2"><a href="" aria-hidden="true" tabindex="-1"></a>flux2 <span class="op">=</span> <span class="fl">2720.0</span> <span class="op">*</span> (<span class="fl">3.0</span> <span class="op">/</span> <span class="fl">1.4</span>) <span class="op">**</span> (<span class="op">-</span><span class="fl">0.7</span>)</span>
+<span id="cb50-3"><a href="" aria-hidden="true" tabindex="-1"></a>flux3 <span class="op">=</span>  <span class="fl">861.0</span> <span class="op">*</span> (<span class="fl">3.0</span> <span class="op">/</span> <span class="fl">1.4</span>) <span class="op">**</span> (<span class="op">-</span><span class="fl">0.7</span>)</span>
+<span id="cb50-4"><a href="" aria-hidden="true" tabindex="-1"></a><span class="co"># change alpha? edit three lines</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>With a function:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb51"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb51-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> scale_flux(flux_ref, freq_new, freq_ref<span class="op">=</span><span class="fl">1.4</span>, alpha<span class="op">=-</span><span class="fl">0.7</span>):</span>
+<span id="cb51-2"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> flux_ref <span class="op">*</span> (freq_new <span class="op">/</span> freq_ref) <span class="op">**</span> alpha</span>
+<span id="cb51-3"><a href="" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb51-4"><a href="" aria-hidden="true" tabindex="-1"></a>flux1 <span class="op">=</span> scale_flux(<span class="fl">1590.0</span>, <span class="fl">3.0</span>)</span>
+<span id="cb51-5"><a href="" aria-hidden="true" tabindex="-1"></a>flux2 <span class="op">=</span> scale_flux(<span class="fl">2720.0</span>, <span class="fl">3.0</span>)</span>
+<span id="cb51-6"><a href="" aria-hidden="true" tabindex="-1"></a><span class="co"># change alpha? edit one line</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="def-arguments-return" class="slide level2">
+<h2><code>def</code>, arguments, <code>return</code></h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb52"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb52-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> angular_resolution(freq_ghz, baseline_km):</span>
+<span id="cb52-2"><a href="" aria-hidden="true" tabindex="-1"></a>    wavelength_m <span class="op">=</span> <span class="fl">3e8</span> <span class="op">/</span> (freq_ghz <span class="op">*</span> <span class="fl">1e9</span>)</span>
+<span id="cb52-3"><a href="" aria-hidden="true" tabindex="-1"></a>    baseline_m   <span class="op">=</span> baseline_km <span class="op">*</span> <span class="fl">1e3</span></span>
+<span id="cb52-4"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> wavelength_m <span class="op">/</span> baseline_m   <span class="co"># radians</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li>Everything indented under <code>def</code> is part of the function.</li>
+<li><code>return</code> sends a value back and <strong>exits immediately</strong> – code after it does not run.</li>
+<li>A function with no <code>return</code> statement returns <code>None</code>.</li>
+</ul>
+<p>Call it:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb53"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb53-1"><a href="" aria-hidden="true" tabindex="-1"></a>res <span class="op">=</span> angular_resolution(<span class="fl">1.4</span>, <span class="fl">36.0</span>)</span>
+<span id="cb53-2"><a href="" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Resolution: </span><span class="sc">{</span>res <span class="op">*</span> <span class="dv">206265</span><span class="sc">:.2f}</span><span class="ss"> arcsec"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="default-arguments-and-keyword-arguments" class="slide level2">
+<h2>Default arguments and keyword arguments</h2>
+<p>Parameters can have default values. They become optional when calling.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb54"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb54-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> scale_flux(flux_ref, freq_new, freq_ref<span class="op">=</span><span class="fl">1.4</span>, alpha<span class="op">=-</span><span class="fl">0.7</span>):</span>
+<span id="cb54-2"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> flux_ref <span class="op">*</span> (freq_new <span class="op">/</span> freq_ref) <span class="op">**</span> alpha</span>
+<span id="cb54-3"><a href="" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb54-4"><a href="" aria-hidden="true" tabindex="-1"></a>scale_flux(<span class="fl">1590.0</span>, <span class="fl">3.0</span>)                 <span class="co"># uses defaults</span></span>
+<span id="cb54-5"><a href="" aria-hidden="true" tabindex="-1"></a>scale_flux(<span class="fl">1590.0</span>, <span class="fl">3.0</span>, alpha<span class="op">=-</span><span class="fl">1.2</span>)     <span class="co"># override alpha</span></span>
+<span id="cb54-6"><a href="" aria-hidden="true" tabindex="-1"></a>scale_flux(<span class="fl">1590.0</span>, <span class="fl">3.0</span>, freq_ref<span class="op">=</span><span class="fl">5.0</span>)   <span class="co"># override reference frequency</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Gotcha:</strong> never use a mutable object as a default – the same object is shared across all calls.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb55"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb55-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> bad_append(val, result<span class="op">=</span>[]):   <span class="co"># list created ONCE</span></span>
+<span id="cb55-2"><a href="" aria-hidden="true" tabindex="-1"></a>    result.append(val)</span>
+<span id="cb55-3"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> result</span>
+<span id="cb55-4"><a href="" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb55-5"><a href="" aria-hidden="true" tabindex="-1"></a>bad_append(<span class="dv">1</span>)   <span class="co"># [1]</span></span>
+<span id="cb55-6"><a href="" aria-hidden="true" tabindex="-1"></a>bad_append(<span class="dv">2</span>)   <span class="co"># [1, 2]  -- not what you expected!</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Use <code>None</code> as the default and create the object inside the function.</p>
+</section>
+<section id="multiple-return-values" class="slide level2">
+<h2>Multiple return values</h2>
+<p>Python can return multiple values as a tuple. Unpack on the left.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb56"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb56-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> beam_params(freq_ghz, baseline_km):</span>
+<span id="cb56-2"><a href="" aria-hidden="true" tabindex="-1"></a>    wavelength_m <span class="op">=</span> <span class="fl">3e8</span> <span class="op">/</span> (freq_ghz <span class="op">*</span> <span class="fl">1e9</span>)</span>
+<span id="cb56-3"><a href="" aria-hidden="true" tabindex="-1"></a>    theta_rad    <span class="op">=</span> wavelength_m <span class="op">/</span> (baseline_km <span class="op">*</span> <span class="fl">1e3</span>)</span>
+<span id="cb56-4"><a href="" aria-hidden="true" tabindex="-1"></a>    theta_arcsec <span class="op">=</span> theta_rad <span class="op">*</span> <span class="dv">206265</span></span>
+<span id="cb56-5"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> theta_rad, theta_arcsec</span>
+<span id="cb56-6"><a href="" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb56-7"><a href="" aria-hidden="true" tabindex="-1"></a>rad, arcsec <span class="op">=</span> beam_params(<span class="fl">1.4</span>, <span class="fl">36.0</span>)</span>
+<span id="cb56-8"><a href="" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Beam: </span><span class="sc">{</span>arcsec<span class="sc">:.2f}</span><span class="ss"> arcsec"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>If you only need one value, you can ignore the rest with <code>_</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb57"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb57-1"><a href="" aria-hidden="true" tabindex="-1"></a>_, arcsec <span class="op">=</span> beam_params(<span class="fl">1.4</span>, <span class="fl">36.0</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="exercise-functions" class="slide level2 smaller">
+<h2>Exercise: functions</h2>
+<p>Write <code>signal_to_noise(flux_jy, rms_jy)</code> and <code>dynamic_range(peak_jy, rms_jy)</code>. Compute both for Cygnus A (flux = 1590 Jy) and Cas A (flux = 2720 Jy) with rms = 0.5 Jy.</p>
+<div class="fragment">
+<div id="c8281674" class="cell" data-execution_count="11">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb58"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb58-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> signal_to_noise(flux_jy, rms_jy):</span>
+<span id="cb58-2"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> flux_jy <span class="op">/</span> rms_jy</span>
+<span id="cb58-3"><a href="" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb58-4"><a href="" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> dynamic_range(peak_jy, rms_jy):</span>
+<span id="cb58-5"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> peak_jy <span class="op">/</span> rms_jy</span>
+<span id="cb58-6"><a href="" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb58-7"><a href="" aria-hidden="true" tabindex="-1"></a>rms <span class="op">=</span> <span class="fl">0.5</span></span>
+<span id="cb58-8"><a href="" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> name, flux <span class="kw">in</span> [(<span class="st">"Cygnus A"</span>, <span class="fl">1590.0</span>), (<span class="st">"Cas A"</span>, <span class="fl">2720.0</span>)]:</span>
+<span id="cb58-9"><a href="" aria-hidden="true" tabindex="-1"></a>    snr <span class="op">=</span> signal_to_noise(flux, rms)</span>
+<span id="cb58-10"><a href="" aria-hidden="true" tabindex="-1"></a>    dr  <span class="op">=</span> dynamic_range(flux, rms)</span>
+<span id="cb58-11"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>name<span class="sc">:&lt;10}</span><span class="ss">  SNR = </span><span class="sc">{</span>snr<span class="sc">:.0f}</span><span class="ss">  DR = </span><span class="sc">{</span>dr<span class="sc">:.0f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Cygnus A    SNR = 3180  DR = 3180
+Cas A       SNR = 5440  DR = 5440</code></pre>
+</div>
+</div>
+</div>
+</section>
+<section id="exercise-functions-1" class="slide level2 smaller">
+<h2>Exercise: functions</h2>
+<p>Write <code>synthesized_beam(freq_ghz, baseline_km)</code> that returns the beam FWHM in arcseconds, and <code>sensitivity(t_sys, bandwidth_hz, n_ant, t_int_s)</code> that returns the thermal noise in Jy. Use sigma = T_sys / (bandwidth * n_ant * (n_ant-1)/2 * t_int)^0.5 with appropriate constants.</p>
+<div class="fragment">
+<div id="a4c40c83" class="cell" data-execution_count="12">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb60"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb60-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> synthesized_beam(freq_ghz, baseline_km):</span>
+<span id="cb60-2"><a href="" aria-hidden="true" tabindex="-1"></a>    lam <span class="op">=</span> <span class="fl">3e8</span> <span class="op">/</span> (freq_ghz <span class="op">*</span> <span class="fl">1e9</span>)</span>
+<span id="cb60-3"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> (lam <span class="op">/</span> (baseline_km <span class="op">*</span> <span class="fl">1e3</span>)) <span class="op">*</span> <span class="dv">206265</span></span>
+<span id="cb60-4"><a href="" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb60-5"><a href="" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> sensitivity(t_sys, bw_hz, n_ant, t_int_s):</span>
+<span id="cb60-6"><a href="" aria-hidden="true" tabindex="-1"></a>    n_baselines <span class="op">=</span> n_ant <span class="op">*</span> (n_ant <span class="op">-</span> <span class="dv">1</span>) <span class="op">/</span> <span class="dv">2</span></span>
+<span id="cb60-7"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> t_sys <span class="op">/</span> (bw_hz <span class="op">*</span> n_baselines <span class="op">*</span> t_int_s) <span class="op">**</span> <span class="fl">0.5</span></span>
+<span id="cb60-8"><a href="" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb60-9"><a href="" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Beam at L-band A-config: </span><span class="sc">{</span>synthesized_beam(<span class="fl">1.4</span>, <span class="fl">36.0</span>)<span class="sc">:.2f}</span><span class="ss"> arcsec"</span>)</span>
+<span id="cb60-10"><a href="" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"VLA noise (1hr, 50MHz):  </span><span class="sc">{</span>sensitivity(<span class="dv">25</span>, <span class="fl">50e6</span>, <span class="dv">27</span>, <span class="dv">3600</span>)<span class="sc">:.4f}</span><span class="ss"> Jy"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Beam at L-band A-config: 1.23 arcsec
+VLA noise (1hr, 50MHz):  0.0000 Jy</code></pre>
+</div>
+</div>
+</div>
+</section>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="part-5-classes" class="title-slide slide level1 section center">
+<h1>Part 5: Classes</h1>
+
+</section>
+<section id="what-is-a-class" class="slide level2">
+<h2>What is a class?</h2>
+<p>A class bundles related data and the functions that act on it.</p>
+<p>Without a class, data and logic are separate and easy to lose track of:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb62"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb62-1"><a href="" aria-hidden="true" tabindex="-1"></a>source <span class="op">=</span> {<span class="st">"name"</span>: <span class="st">"Cygnus A"</span>, <span class="st">"flux_jy"</span>: <span class="fl">1590.0</span>}</span>
+<span id="cb62-2"><a href="" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb62-3"><a href="" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> flux_at(source_dict, freq_ghz, alpha<span class="op">=-</span><span class="fl">0.7</span>):</span>
+<span id="cb62-4"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> source_dict[<span class="st">"flux_jy"</span>] <span class="op">*</span> (freq_ghz <span class="op">/</span> <span class="fl">1.4</span>) <span class="op">**</span> alpha</span>
+<span id="cb62-5"><a href="" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb62-6"><a href="" aria-hidden="true" tabindex="-1"></a>flux_at(source, <span class="fl">3.0</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>With a class, they travel together:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb63"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb63-1"><a href="" aria-hidden="true" tabindex="-1"></a>cyg_a <span class="op">=</span> RadioSource(<span class="st">"Cygnus A"</span>, flux_jy<span class="op">=</span><span class="fl">1590.0</span>)</span>
+<span id="cb63-2"><a href="" aria-hidden="true" tabindex="-1"></a>cyg_a.flux_at(<span class="fl">3.0</span>)     <span class="co"># method is part of the object</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="init__-and-self" class="slide level2">
+<h2><code>__init__</code> and <code>self</code></h2>
+<p><code>__init__</code> runs automatically when you create an instance. <code>self</code> is always the first argument – it refers to the object being created.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb64"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb64-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> RadioSource:</span>
+<span id="cb64-2"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> <span class="fu">__init__</span>(<span class="va">self</span>, name, ra_deg, dec_deg, flux_jy):</span>
+<span id="cb64-3"><a href="" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.name    <span class="op">=</span> name</span>
+<span id="cb64-4"><a href="" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.ra_deg  <span class="op">=</span> ra_deg</span>
+<span id="cb64-5"><a href="" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.dec_deg <span class="op">=</span> dec_deg</span>
+<span id="cb64-6"><a href="" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.flux_jy <span class="op">=</span> flux_jy</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Create instances – each is independent:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb65"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb65-1"><a href="" aria-hidden="true" tabindex="-1"></a>cyg_a <span class="op">=</span> RadioSource(<span class="st">"Cygnus A"</span>, <span class="fl">299.868</span>, <span class="fl">40.734</span>, <span class="fl">1590.0</span>)</span>
+<span id="cb65-2"><a href="" aria-hidden="true" tabindex="-1"></a>cas_a <span class="op">=</span> RadioSource(<span class="st">"Cas A"</span>,    <span class="fl">350.850</span>, <span class="fl">58.815</span>, <span class="fl">2720.0</span>)</span>
+<span id="cb65-3"><a href="" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb65-4"><a href="" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(cyg_a.name)     <span class="co"># "Cygnus A"</span></span>
+<span id="cb65-5"><a href="" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(cas_a.flux_jy)  <span class="co"># 2720.0</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="adding-methods" class="slide level2">
+<h2>Adding methods</h2>
+<p>Methods are functions defined inside the class. They always receive <code>self</code> as the first argument.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb66"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb66-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> RadioSource:</span>
+<span id="cb66-2"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> <span class="fu">__init__</span>(<span class="va">self</span>, name, ra_deg, dec_deg, flux_jy):</span>
+<span id="cb66-3"><a href="" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.name    <span class="op">=</span> name</span>
+<span id="cb66-4"><a href="" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.ra_deg  <span class="op">=</span> ra_deg</span>
+<span id="cb66-5"><a href="" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.dec_deg <span class="op">=</span> dec_deg</span>
+<span id="cb66-6"><a href="" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.flux_jy <span class="op">=</span> flux_jy</span>
+<span id="cb66-7"><a href="" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb66-8"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> summary(<span class="va">self</span>):</span>
+<span id="cb66-9"><a href="" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span><span class="va">self</span><span class="sc">.</span>name<span class="sc">}</span><span class="ss">  RA=</span><span class="sc">{</span><span class="va">self</span><span class="sc">.</span>ra_deg<span class="sc">:.3f}</span><span class="ss">"</span></span>
+<span id="cb66-10"><a href="" aria-hidden="true" tabindex="-1"></a>              <span class="ss">f"  Dec=</span><span class="sc">{</span><span class="va">self</span><span class="sc">.</span>dec_deg<span class="sc">:.3f}</span><span class="ss">  Flux=</span><span class="sc">{</span><span class="va">self</span><span class="sc">.</span>flux_jy<span class="sc">:.1f}</span><span class="ss"> Jy"</span>)</span>
+<span id="cb66-11"><a href="" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb66-12"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> flux_at(<span class="va">self</span>, freq_ghz, alpha<span class="op">=-</span><span class="fl">0.7</span>):</span>
+<span id="cb66-13"><a href="" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="va">self</span>.flux_jy <span class="op">*</span> (freq_ghz <span class="op">/</span> <span class="fl">1.4</span>) <span class="op">**</span> alpha</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="exercise-classes" class="slide level2 smaller">
+<h2>Exercise: classes</h2>
+<p>Build the <code>RadioSource</code> class above. Create Cygnus A, Cas A, and Virgo A. Print summaries for all three. Find which is brightest at 5 GHz and which is faintest.</p>
+<div class="fragment">
+<div id="42975db1" class="cell" data-execution_count="13">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb67"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb67-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> RadioSource:</span>
+<span id="cb67-2"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> <span class="fu">__init__</span>(<span class="va">self</span>, name, ra_deg, dec_deg, flux_jy):</span>
+<span id="cb67-3"><a href="" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.name <span class="op">=</span> name<span class="op">;</span> <span class="va">self</span>.ra_deg <span class="op">=</span> ra_deg</span>
+<span id="cb67-4"><a href="" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.dec_deg <span class="op">=</span> dec_deg<span class="op">;</span> <span class="va">self</span>.flux_jy <span class="op">=</span> flux_jy</span>
+<span id="cb67-5"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> summary(<span class="va">self</span>):</span>
+<span id="cb67-6"><a href="" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span><span class="va">self</span><span class="sc">.</span>name<span class="sc">:&lt;12}</span><span class="ss"> Flux=</span><span class="sc">{</span><span class="va">self</span><span class="sc">.</span>flux_jy<span class="sc">:.1f}</span><span class="ss"> Jy"</span>)</span>
+<span id="cb67-7"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> flux_at(<span class="va">self</span>, freq_ghz, alpha<span class="op">=-</span><span class="fl">0.7</span>):</span>
+<span id="cb67-8"><a href="" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="va">self</span>.flux_jy <span class="op">*</span> (freq_ghz <span class="op">/</span> <span class="fl">1.4</span>) <span class="op">**</span> alpha</span>
+<span id="cb67-9"><a href="" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb67-10"><a href="" aria-hidden="true" tabindex="-1"></a>catalog <span class="op">=</span> [</span>
+<span id="cb67-11"><a href="" aria-hidden="true" tabindex="-1"></a>    RadioSource(<span class="st">"Cygnus A"</span>, <span class="fl">299.868</span>, <span class="fl">40.734</span>, <span class="fl">1590.0</span>),</span>
+<span id="cb67-12"><a href="" aria-hidden="true" tabindex="-1"></a>    RadioSource(<span class="st">"Cas A"</span>,    <span class="fl">350.850</span>, <span class="fl">58.815</span>, <span class="fl">2720.0</span>),</span>
+<span id="cb67-13"><a href="" aria-hidden="true" tabindex="-1"></a>    RadioSource(<span class="st">"Virgo A"</span>,  <span class="fl">187.706</span>, <span class="fl">12.391</span>,  <span class="fl">861.0</span>),</span>
+<span id="cb67-14"><a href="" aria-hidden="true" tabindex="-1"></a>]</span>
+<span id="cb67-15"><a href="" aria-hidden="true" tabindex="-1"></a>fluxes_5ghz <span class="op">=</span> [(s.name, s.flux_at(<span class="fl">5.0</span>)) <span class="cf">for</span> s <span class="kw">in</span> catalog]</span>
+<span id="cb67-16"><a href="" aria-hidden="true" tabindex="-1"></a>fluxes_5ghz.sort(key<span class="op">=</span><span class="kw">lambda</span> x: x[<span class="dv">1</span>], reverse<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb67-17"><a href="" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> name, f <span class="kw">in</span> fluxes_5ghz:</span>
+<span id="cb67-18"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"  </span><span class="sc">{</span>name<span class="sc">:&lt;12}</span><span class="ss">: </span><span class="sc">{</span>f<span class="sc">:.1f}</span><span class="ss"> Jy at 5 GHz"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  Cas A       : 1115.8 Jy at 5 GHz
+  Cygnus A    : 652.2 Jy at 5 GHz
+  Virgo A     : 353.2 Jy at 5 GHz</code></pre>
+</div>
+</div>
+</div>
+</section>
+<section id="exercise-extend-the-class" class="slide level2 smaller">
+<h2>Exercise: extend the class</h2>
+<p>Add a method <code>separation_deg(other)</code> to <code>RadioSource</code> that computes the angular separation (in degrees) between <code>self</code> and another <code>RadioSource</code> using the flat-sky approximation: sqrt((ra1-ra2)^2 * cos(dec)^2 + (dec1-dec2)^2).</p>
+<div class="fragment">
+<div id="0cf1e2fb" class="cell" data-execution_count="14">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb69"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb69-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> math</span>
+<span id="cb69-2"><a href="" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb69-3"><a href="" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> RadioSource:</span>
+<span id="cb69-4"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> <span class="fu">__init__</span>(<span class="va">self</span>, name, ra_deg, dec_deg, flux_jy):</span>
+<span id="cb69-5"><a href="" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.name <span class="op">=</span> name<span class="op">;</span> <span class="va">self</span>.ra_deg <span class="op">=</span> ra_deg</span>
+<span id="cb69-6"><a href="" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.dec_deg <span class="op">=</span> dec_deg<span class="op">;</span> <span class="va">self</span>.flux_jy <span class="op">=</span> flux_jy</span>
+<span id="cb69-7"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> flux_at(<span class="va">self</span>, freq_ghz, alpha<span class="op">=-</span><span class="fl">0.7</span>):</span>
+<span id="cb69-8"><a href="" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="va">self</span>.flux_jy <span class="op">*</span> (freq_ghz <span class="op">/</span> <span class="fl">1.4</span>) <span class="op">**</span> alpha</span>
+<span id="cb69-9"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> separation_deg(<span class="va">self</span>, other):</span>
+<span id="cb69-10"><a href="" aria-hidden="true" tabindex="-1"></a>        cos_dec <span class="op">=</span> math.cos(math.radians(<span class="va">self</span>.dec_deg))</span>
+<span id="cb69-11"><a href="" aria-hidden="true" tabindex="-1"></a>        dra  <span class="op">=</span> (<span class="va">self</span>.ra_deg  <span class="op">-</span> other.ra_deg) <span class="op">*</span> cos_dec</span>
+<span id="cb69-12"><a href="" aria-hidden="true" tabindex="-1"></a>        ddec <span class="op">=</span>  <span class="va">self</span>.dec_deg <span class="op">-</span> other.dec_deg</span>
+<span id="cb69-13"><a href="" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> math.sqrt(dra<span class="op">**</span><span class="dv">2</span> <span class="op">+</span> ddec<span class="op">**</span><span class="dv">2</span>)</span>
+<span id="cb69-14"><a href="" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb69-15"><a href="" aria-hidden="true" tabindex="-1"></a>cyg_a <span class="op">=</span> RadioSource(<span class="st">"Cygnus A"</span>, <span class="fl">299.868</span>, <span class="fl">40.734</span>, <span class="fl">1590.0</span>)</span>
+<span id="cb69-16"><a href="" aria-hidden="true" tabindex="-1"></a>cas_a <span class="op">=</span> RadioSource(<span class="st">"Cas A"</span>,    <span class="fl">350.850</span>, <span class="fl">58.815</span>, <span class="fl">2720.0</span>)</span>
+<span id="cb69-17"><a href="" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Separation: </span><span class="sc">{</span>cyg_a<span class="sc">.</span>separation_deg(cas_a)<span class="sc">:.2f}</span><span class="ss"> deg"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Separation: 42.65 deg</code></pre>
+</div>
+</div>
+</div>
+</section>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="part-6-numpy" class="title-slide slide level1 section center">
+<h1>Part 6: NumPy</h1>
+
+</section>
+<section id="arrays-vs-lists" class="slide level2">
+<h2>Arrays vs lists</h2>
+<p>NumPy arrays are typed, fixed-size, and support vectorized math. The same operation applies to every element with no explicit loop.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb71"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb71-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb71-2"><a href="" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb71-3"><a href="" aria-hidden="true" tabindex="-1"></a>fluxes <span class="op">=</span> np.array([<span class="fl">1590.0</span>, <span class="fl">2720.0</span>, <span class="fl">861.0</span>, <span class="fl">14.9</span>, <span class="fl">3420.0</span>])</span>
+<span id="cb71-4"><a href="" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb71-5"><a href="" aria-hidden="true" tabindex="-1"></a>fluxes <span class="op">*</span> <span class="dv">2</span>              <span class="co"># [3180.0, 5440.0, ...]</span></span>
+<span id="cb71-6"><a href="" aria-hidden="true" tabindex="-1"></a>np.log10(fluxes)        <span class="co"># log of each element</span></span>
+<span id="cb71-7"><a href="" aria-hidden="true" tabindex="-1"></a>fluxes <span class="op">&gt;</span> <span class="dv">1000</span>           <span class="co"># [True, True, False, False, True]</span></span>
+<span id="cb71-8"><a href="" aria-hidden="true" tabindex="-1"></a>fluxes[fluxes <span class="op">&gt;</span> <span class="dv">1000</span>]   <span class="co"># select bright sources only</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Why not just use lists? Lists loop in Python (slow). Arrays compute in C (fast). For a million visibilities this matters.</p>
+</section>
+<section id="creating-arrays" class="slide level2">
+<h2>Creating arrays</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb72"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb72-1"><a href="" aria-hidden="true" tabindex="-1"></a>np.zeros(<span class="dv">5</span>)                     <span class="co"># [0. 0. 0. 0. 0.]</span></span>
+<span id="cb72-2"><a href="" aria-hidden="true" tabindex="-1"></a>np.ones((<span class="dv">3</span>, <span class="dv">3</span>))                 <span class="co"># 3x3 array of 1s</span></span>
+<span id="cb72-3"><a href="" aria-hidden="true" tabindex="-1"></a>np.linspace(<span class="fl">1.0</span>, <span class="fl">8.0</span>, <span class="dv">5</span>)       <span class="co"># [1.  2.75 4.5  6.25 8. ]</span></span>
+<span id="cb72-4"><a href="" aria-hidden="true" tabindex="-1"></a>np.arange(<span class="dv">0</span>, <span class="dv">10</span>, <span class="dv">2</span>)            <span class="co"># [0 2 4 6 8]</span></span>
+<span id="cb72-5"><a href="" aria-hidden="true" tabindex="-1"></a>np.random.normal(<span class="dv">0</span>, <span class="fl">0.1</span>, <span class="dv">1000</span>) <span class="co"># 1000 Gaussian noise samples</span></span>
+<span id="cb72-6"><a href="" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb72-7"><a href="" aria-hidden="true" tabindex="-1"></a><span class="co"># Multi-dimensional (images)</span></span>
+<span id="cb72-8"><a href="" aria-hidden="true" tabindex="-1"></a>image <span class="op">=</span> np.zeros((<span class="dv">512</span>, <span class="dv">512</span>))</span>
+<span id="cb72-9"><a href="" aria-hidden="true" tabindex="-1"></a>image.shape    <span class="co"># (512, 512)</span></span>
+<span id="cb72-10"><a href="" aria-hidden="true" tabindex="-1"></a>image.dtype    <span class="co"># float64</span></span>
+<span id="cb72-11"><a href="" aria-hidden="true" tabindex="-1"></a>image[<span class="dv">256</span>, <span class="dv">256</span>] <span class="op">=</span> <span class="fl">1.0</span>   <span class="co"># point source at center</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="slicing-and-indexing" class="slide level2">
+<h2>Slicing and indexing</h2>
+<p>Same syntax as lists, but works across all dimensions.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb73"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb73-1"><a href="" aria-hidden="true" tabindex="-1"></a>a <span class="op">=</span> np.array([<span class="dv">10</span>, <span class="dv">20</span>, <span class="dv">30</span>, <span class="dv">40</span>, <span class="dv">50</span>])</span>
+<span id="cb73-2"><a href="" aria-hidden="true" tabindex="-1"></a>a[<span class="dv">1</span>:<span class="dv">4</span>]          <span class="co"># [20, 30, 40]</span></span>
+<span id="cb73-3"><a href="" aria-hidden="true" tabindex="-1"></a>a[::<span class="dv">2</span>]          <span class="co"># [10, 30, 50]</span></span>
+<span id="cb73-4"><a href="" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb73-5"><a href="" aria-hidden="true" tabindex="-1"></a>image <span class="op">=</span> np.zeros((<span class="dv">512</span>, <span class="dv">512</span>))</span>
+<span id="cb73-6"><a href="" aria-hidden="true" tabindex="-1"></a>image[<span class="dv">0</span>:<span class="dv">10</span>, :]     <span class="co"># first 10 rows (all columns)</span></span>
+<span id="cb73-7"><a href="" aria-hidden="true" tabindex="-1"></a>image[:, <span class="dv">256</span>]      <span class="co"># middle column (all rows)</span></span>
+<span id="cb73-8"><a href="" aria-hidden="true" tabindex="-1"></a>image[<span class="dv">240</span>:<span class="dv">272</span>, <span class="dv">240</span>:<span class="dv">272</span>]  <span class="co"># 32x32 cutout around center</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Boolean indexing</strong> – very useful for flagging:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb74"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb74-1"><a href="" aria-hidden="true" tabindex="-1"></a>amps <span class="op">=</span> np.array([<span class="fl">0.12</span>, <span class="fl">0.15</span>, <span class="fl">3.90</span>, <span class="fl">0.11</span>, <span class="fl">0.87</span>, <span class="fl">0.13</span>])</span>
+<span id="cb74-2"><a href="" aria-hidden="true" tabindex="-1"></a>good <span class="op">=</span> amps[amps <span class="op">&lt;</span> <span class="dv">5</span> <span class="op">*</span> np.median(amps)]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="useful-functions" class="slide level2">
+<h2>Useful functions</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb75"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb75-1"><a href="" aria-hidden="true" tabindex="-1"></a>a <span class="op">=</span> np.array([<span class="fl">120.0</span>, <span class="fl">880.0</span>, <span class="fl">310.0</span>, <span class="fl">45.0</span>, <span class="fl">2100.0</span>])</span>
+<span id="cb75-2"><a href="" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb75-3"><a href="" aria-hidden="true" tabindex="-1"></a>a.mean()            <span class="co"># 691.0</span></span>
+<span id="cb75-4"><a href="" aria-hidden="true" tabindex="-1"></a>a.std()             <span class="co"># 720.3</span></span>
+<span id="cb75-5"><a href="" aria-hidden="true" tabindex="-1"></a>a.<span class="bu">min</span>()             <span class="co"># 45.0</span></span>
+<span id="cb75-6"><a href="" aria-hidden="true" tabindex="-1"></a>a.<span class="bu">max</span>()             <span class="co"># 2100.0</span></span>
+<span id="cb75-7"><a href="" aria-hidden="true" tabindex="-1"></a>np.median(a)        <span class="co"># 310.0</span></span>
+<span id="cb75-8"><a href="" aria-hidden="true" tabindex="-1"></a>np.percentile(a, <span class="dv">95</span>)</span>
+<span id="cb75-9"><a href="" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb75-10"><a href="" aria-hidden="true" tabindex="-1"></a><span class="co"># For images</span></span>
+<span id="cb75-11"><a href="" aria-hidden="true" tabindex="-1"></a>image.argmax()      <span class="co"># flat index of peak pixel</span></span>
+<span id="cb75-12"><a href="" aria-hidden="true" tabindex="-1"></a>np.unravel_index(image.argmax(), image.shape)  <span class="co"># (row, col)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="exercise-numpy" class="slide level2 smaller">
+<h2>Exercise: NumPy</h2>
+<p>Generate a 128x128 image of Gaussian noise (std = 0.05 Jy). Inject point sources of 2 Jy and 0.5 Jy at (64,64) and (80,40). Print peak position, peak flux, RMS, and SNR of the brighter source.</p>
+<div class="fragment">
+<div id="a93e6394" class="cell" data-execution_count="15">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb76"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb76-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb76-2"><a href="" aria-hidden="true" tabindex="-1"></a>np.random.seed(<span class="dv">7</span>)</span>
+<span id="cb76-3"><a href="" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb76-4"><a href="" aria-hidden="true" tabindex="-1"></a>image <span class="op">=</span> np.random.normal(<span class="dv">0</span>, <span class="fl">0.05</span>, (<span class="dv">128</span>, <span class="dv">128</span>))</span>
+<span id="cb76-5"><a href="" aria-hidden="true" tabindex="-1"></a>image[<span class="dv">64</span>, <span class="dv">64</span>] <span class="op">+=</span> <span class="fl">2.0</span></span>
+<span id="cb76-6"><a href="" aria-hidden="true" tabindex="-1"></a>image[<span class="dv">80</span>, <span class="dv">40</span>] <span class="op">+=</span> <span class="fl">0.5</span></span>
+<span id="cb76-7"><a href="" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb76-8"><a href="" aria-hidden="true" tabindex="-1"></a>peak_idx <span class="op">=</span> np.unravel_index(image.argmax(), image.shape)</span>
+<span id="cb76-9"><a href="" aria-hidden="true" tabindex="-1"></a>peak_val <span class="op">=</span> image[peak_idx]</span>
+<span id="cb76-10"><a href="" aria-hidden="true" tabindex="-1"></a>rms <span class="op">=</span> image.std()</span>
+<span id="cb76-11"><a href="" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb76-12"><a href="" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Peak position: row=</span><span class="sc">{</span>peak_idx[<span class="dv">0</span>]<span class="sc">}</span><span class="ss">, col=</span><span class="sc">{</span>peak_idx[<span class="dv">1</span>]<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb76-13"><a href="" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Peak flux:     </span><span class="sc">{</span>peak_val<span class="sc">:.3f}</span><span class="ss"> Jy"</span>)</span>
+<span id="cb76-14"><a href="" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Image RMS:     </span><span class="sc">{</span>rms<span class="sc">:.4f}</span><span class="ss"> Jy"</span>)</span>
+<span id="cb76-15"><a href="" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"SNR:           </span><span class="sc">{</span>peak_val<span class="op">/</span>rms<span class="sc">:.1f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Peak position: row=64, col=64
+Peak flux:     2.010 Jy
+Image RMS:     0.0519 Jy
+SNR:           38.7</code></pre>
+</div>
+</div>
+</div>
+</section>
+<section id="exercise-vectorized-spectral-model" class="slide level2 smaller">
+<h2>Exercise: vectorized spectral model</h2>
+<p>Use <code>np.linspace</code> to create 200 frequencies from 1 to 10 GHz. Compute the flux of Cygnus A (S0 = 1590 Jy at 1.4 GHz, alpha = -0.7) at each. Print the frequency at which the flux drops below 900 Jy.</p>
+<div class="fragment">
+<div id="cf558df1" class="cell" data-execution_count="16">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb78"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb78-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb78-2"><a href="" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb78-3"><a href="" aria-hidden="true" tabindex="-1"></a>freqs <span class="op">=</span> np.linspace(<span class="fl">1.0</span>, <span class="fl">10.0</span>, <span class="dv">200</span>)</span>
+<span id="cb78-4"><a href="" aria-hidden="true" tabindex="-1"></a>flux  <span class="op">=</span> <span class="fl">1590.0</span> <span class="op">*</span> (freqs <span class="op">/</span> <span class="fl">1.4</span>) <span class="op">**</span> (<span class="op">-</span><span class="fl">0.7</span>)</span>
+<span id="cb78-5"><a href="" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb78-6"><a href="" aria-hidden="true" tabindex="-1"></a>below_900 <span class="op">=</span> freqs[flux <span class="op">&lt;</span> <span class="dv">900</span>]</span>
+<span id="cb78-7"><a href="" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="bu">len</span>(below_900) <span class="op">&gt;</span> <span class="dv">0</span>:</span>
+<span id="cb78-8"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"Flux drops below 900 Jy above </span><span class="sc">{</span>below_900[<span class="dv">0</span>]<span class="sc">:.2f}</span><span class="ss"> GHz"</span>)</span>
+<span id="cb78-9"><a href="" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb78-10"><a href="" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Flux at 1.4 GHz: </span><span class="sc">{</span>flux[<span class="dv">0</span>]<span class="sc">:.1f}</span><span class="ss"> Jy"</span>)</span>
+<span id="cb78-11"><a href="" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Flux at 10 GHz:  </span><span class="sc">{</span>flux[<span class="op">-</span><span class="dv">1</span>]<span class="sc">:.1f}</span><span class="ss"> Jy"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Flux drops below 900 Jy above 3.17 GHz
+Flux at 1.4 GHz: 2012.3 Jy
+Flux at 10 GHz:  401.5 Jy</code></pre>
+</div>
+</div>
+</div>
+</section>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="part-7-astropy" class="title-slide slide level1 section center">
+<h1>Part 7: Astropy</h1>
+
+</section>
+<section id="units" class="slide level2">
+<h2>Units</h2>
+<p>Astropy tracks physical units so you cannot accidentally mix them.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb80"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb80-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> astropy <span class="im">import</span> units <span class="im">as</span> u</span>
+<span id="cb80-2"><a href="" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb80-3"><a href="" aria-hidden="true" tabindex="-1"></a>freq <span class="op">=</span> <span class="fl">1.4</span> <span class="op">*</span> u.GHz</span>
+<span id="cb80-4"><a href="" aria-hidden="true" tabindex="-1"></a>wave <span class="op">=</span> freq.to(u.m, equivalencies<span class="op">=</span>u.spectral())</span>
+<span id="cb80-5"><a href="" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(wave)    <span class="co"># 0.2143 m</span></span>
+<span id="cb80-6"><a href="" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb80-7"><a href="" aria-hidden="true" tabindex="-1"></a>flux <span class="op">=</span> <span class="dv">1590</span> <span class="op">*</span> u.Jy</span>
+<span id="cb80-8"><a href="" aria-hidden="true" tabindex="-1"></a>flux.to(u.mJy)      <span class="co"># 1590000.0 mJy</span></span>
+<span id="cb80-9"><a href="" aria-hidden="true" tabindex="-1"></a>flux.to(u.W <span class="op">/</span> u.m<span class="op">**</span><span class="dv">2</span> <span class="op">/</span> u.Hz)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Operations between incompatible units raise an error immediately – that is the point. If you add meters to seconds, you want Python to stop you.</p>
+</section>
+<section id="coordinates" class="slide level2">
+<h2>Coordinates</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb81"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb81-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> astropy.coordinates <span class="im">import</span> SkyCoord</span>
+<span id="cb81-2"><a href="" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> astropy.units <span class="im">as</span> u</span>
+<span id="cb81-3"><a href="" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb81-4"><a href="" aria-hidden="true" tabindex="-1"></a>cyg_a <span class="op">=</span> SkyCoord(ra<span class="op">=</span><span class="fl">299.868</span><span class="op">*</span>u.deg, dec<span class="op">=</span><span class="fl">40.734</span><span class="op">*</span>u.deg)</span>
+<span id="cb81-5"><a href="" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb81-6"><a href="" aria-hidden="true" tabindex="-1"></a><span class="co"># Convert to galactic</span></span>
+<span id="cb81-7"><a href="" aria-hidden="true" tabindex="-1"></a>gal <span class="op">=</span> cyg_a.galactic</span>
+<span id="cb81-8"><a href="" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"l = </span><span class="sc">{</span>gal<span class="sc">.</span>l<span class="sc">:.2f}</span><span class="ss">  b = </span><span class="sc">{</span>gal<span class="sc">.</span>b<span class="sc">:.2f}</span><span class="ss">"</span>)</span>
+<span id="cb81-9"><a href="" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb81-10"><a href="" aria-hidden="true" tabindex="-1"></a><span class="co"># Separation between two sources</span></span>
+<span id="cb81-11"><a href="" aria-hidden="true" tabindex="-1"></a>cas_a <span class="op">=</span> SkyCoord(ra<span class="op">=</span><span class="fl">350.85</span><span class="op">*</span>u.deg, dec<span class="op">=</span><span class="fl">58.82</span><span class="op">*</span>u.deg)</span>
+<span id="cb81-12"><a href="" aria-hidden="true" tabindex="-1"></a>sep <span class="op">=</span> cyg_a.separation(cas_a)</span>
+<span id="cb81-13"><a href="" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Separation: </span><span class="sc">{</span>sep<span class="sc">.</span>to(u.deg)<span class="sc">:.2f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><code>SkyCoord</code> handles all common frames and conversions. You can also initialize from ICRS, galactic, FK5 etc.</p>
+</section>
+<section id="fits-files" class="slide level2">
+<h2>FITS files</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb82"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb82-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> astropy.io <span class="im">import</span> fits</span>
+<span id="cb82-2"><a href="" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb82-3"><a href="" aria-hidden="true" tabindex="-1"></a>hdu_list <span class="op">=</span> fits.<span class="bu">open</span>(<span class="st">"image.fits"</span>)</span>
+<span id="cb82-4"><a href="" aria-hidden="true" tabindex="-1"></a>hdu_list.info()            <span class="co"># list all extensions</span></span>
+<span id="cb82-5"><a href="" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb82-6"><a href="" aria-hidden="true" tabindex="-1"></a>data   <span class="op">=</span> hdu_list[<span class="dv">0</span>].data   <span class="co"># pixel array (numpy ndarray)</span></span>
+<span id="cb82-7"><a href="" aria-hidden="true" tabindex="-1"></a>header <span class="op">=</span> hdu_list[<span class="dv">0</span>].header <span class="co"># all FITS keywords</span></span>
+<span id="cb82-8"><a href="" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(header[<span class="st">"OBJECT"</span>])</span>
+<span id="cb82-9"><a href="" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(header[<span class="st">"BMAJ"</span>])       <span class="co"># beam major axis in degrees</span></span>
+<span id="cb82-10"><a href="" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb82-11"><a href="" aria-hidden="true" tabindex="-1"></a>hdu_list.close()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Gotcha:</strong> FITS stores axes in FORTRAN order (column-major). NAXIS1 (RA) is <code>data.shape[-1]</code>, NAXIS2 (Dec) is <code>data.shape[-2]</code>. A 512x512 image has <code>data.shape = (512, 512)</code> but axis labels are swapped.</p>
+</section>
+<section id="exercise-coordinates" class="slide level2 smaller">
+<h2>Exercise: coordinates</h2>
+<p>Create SkyCoord objects for Cygnus A, Cas A, and Virgo A using their RA/Dec. Print the separation in degrees between each pair. Print the galactic latitude of each – which is closest to the galactic plane?</p>
+<div class="fragment">
+<div id="4853885e" class="cell" data-execution_count="17">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb83"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb83-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> astropy.coordinates <span class="im">import</span> SkyCoord</span>
+<span id="cb83-2"><a href="" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> astropy.units <span class="im">as</span> u</span>
+<span id="cb83-3"><a href="" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb83-4"><a href="" aria-hidden="true" tabindex="-1"></a>sources <span class="op">=</span> {</span>
+<span id="cb83-5"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Cygnus A"</span>: SkyCoord(ra<span class="op">=</span><span class="fl">299.868</span><span class="op">*</span>u.deg, dec<span class="op">=</span><span class="fl">40.734</span><span class="op">*</span>u.deg),</span>
+<span id="cb83-6"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Cas A"</span>:    SkyCoord(ra<span class="op">=</span><span class="fl">350.850</span><span class="op">*</span>u.deg, dec<span class="op">=</span><span class="fl">58.815</span><span class="op">*</span>u.deg),</span>
+<span id="cb83-7"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Virgo A"</span>:  SkyCoord(ra<span class="op">=</span><span class="fl">187.706</span><span class="op">*</span>u.deg, dec<span class="op">=</span><span class="fl">12.391</span><span class="op">*</span>u.deg),</span>
+<span id="cb83-8"><a href="" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb83-9"><a href="" aria-hidden="true" tabindex="-1"></a>names <span class="op">=</span> <span class="bu">list</span>(sources.keys())</span>
+<span id="cb83-10"><a href="" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i, n1 <span class="kw">in</span> <span class="bu">enumerate</span>(names):</span>
+<span id="cb83-11"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> n2 <span class="kw">in</span> names[i<span class="op">+</span><span class="dv">1</span>:]:</span>
+<span id="cb83-12"><a href="" aria-hidden="true" tabindex="-1"></a>        sep <span class="op">=</span> sources[n1].separation(sources[n2])</span>
+<span id="cb83-13"><a href="" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>n1<span class="sc">}</span><span class="ss"> -- </span><span class="sc">{</span>n2<span class="sc">}</span><span class="ss">: </span><span class="sc">{</span>sep<span class="sc">.</span>deg<span class="sc">:.2f}</span><span class="ss"> deg"</span>)</span>
+<span id="cb83-14"><a href="" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>()</span>
+<span id="cb83-15"><a href="" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> name, src <span class="kw">in</span> sources.items():</span>
+<span id="cb83-16"><a href="" aria-hidden="true" tabindex="-1"></a>    b <span class="op">=</span> src.galactic.b.deg</span>
+<span id="cb83-17"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>name<span class="sc">:&lt;12}</span><span class="ss">: b = </span><span class="sc">{</span>b<span class="sc">:+.2f}</span><span class="ss"> deg"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Cygnus A -- Cas A: 36.36 deg
+Cygnus A -- Virgo A: 98.00 deg
+Cas A -- Virgo A: 107.48 deg
+
+Cygnus A    : b = +5.76 deg
+Cas A       : b = -2.13 deg
+Virgo A     : b = +74.49 deg</code></pre>
+</div>
+</div>
+</div>
+</section>
+<section id="exercise-units" class="slide level2 smaller">
+<h2>Exercise: units</h2>
+<p>Compute the luminosity of Cygnus A at 1.4 GHz. L = 4 * pi * d^2 * S * delta_nu. Use d = 232 Mpc, S = 1590 Jy, delta_nu = 1 MHz. Use astropy units throughout and convert the result to Watts.</p>
+<div class="fragment">
+<div id="b8cbeecd" class="cell" data-execution_count="18">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb85"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb85-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> astropy.units <span class="im">as</span> u</span>
+<span id="cb85-2"><a href="" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb85-3"><a href="" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb85-4"><a href="" aria-hidden="true" tabindex="-1"></a>d     <span class="op">=</span> <span class="dv">232</span> <span class="op">*</span> u.Mpc</span>
+<span id="cb85-5"><a href="" aria-hidden="true" tabindex="-1"></a>S     <span class="op">=</span> <span class="dv">1590</span> <span class="op">*</span> u.Jy</span>
+<span id="cb85-6"><a href="" aria-hidden="true" tabindex="-1"></a>dnu   <span class="op">=</span> <span class="dv">1</span> <span class="op">*</span> u.MHz</span>
+<span id="cb85-7"><a href="" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb85-8"><a href="" aria-hidden="true" tabindex="-1"></a>L <span class="op">=</span> <span class="dv">4</span> <span class="op">*</span> np.pi <span class="op">*</span> d<span class="op">**</span><span class="dv">2</span> <span class="op">*</span> S <span class="op">*</span> dnu</span>
+<span id="cb85-9"><a href="" aria-hidden="true" tabindex="-1"></a>L_W <span class="op">=</span> L.to(u.W)</span>
+<span id="cb85-10"><a href="" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Luminosity: </span><span class="sc">{</span>L_W<span class="sc">:.3e}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Luminosity: 1.024e+34 W</code></pre>
+</div>
+</div>
+</div>
+</section>
+<section id="where-to-go-next" class="slide level2">
+<h2>Where to go next</h2>
+<ul>
+<li><a href="https://numpy.org/doc/">NumPy documentation</a></li>
+<li><a href="https://docs.astropy.org/">Astropy documentation</a></li>
+<li><a href="https://swcarpentry.github.io/python-novice-inflammation/">Software Carpentry Python lesson</a></li>
+<li><a href="https://matplotlib.org/stable/tutorials/index.html">Matplotlib tutorials</a></li>
+<li><a href="https://learn.astropy.org/">Astropy tutorials</a></li>
+</ul>
+
+</section></section>
+    </div>
+  <div class="quarto-auto-generated-content" style="display: none;">
+<div class="footer footer-default">
+
+</div>
+</div></div>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script>
+  <script src="slides_files/libs/revealjs/dist/reveal.js"></script>
+  <!-- reveal.js plugins -->
+  <script src="slides_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script>
+  <script src="slides_files/libs/revealjs/plugin/pdf-export/pdfexport.js"></script>
+  <script src="slides_files/libs/revealjs/plugin/reveal-menu/menu.js"></script>
+  <script src="slides_files/libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
+  <script src="slides_files/libs/revealjs/plugin/quarto-support/support.js"></script>
+  
+
+  <script src="slides_files/libs/revealjs/plugin/notes/notes.js"></script>
+  <script src="slides_files/libs/revealjs/plugin/search/search.js"></script>
+  <script src="slides_files/libs/revealjs/plugin/zoom/zoom.js"></script>
+  <script src="slides_files/libs/revealjs/plugin/math/math.js"></script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script>
+
+  <script>
+
+      // Full list of configuration options available at:
+      // https://revealjs.com/config/
+      Reveal.initialize({
+'controlsAuto': true,
+'previewLinksAuto': false,
+'pdfSeparateFragments': false,
+'autoAnimateEasing': "ease",
+'autoAnimateDuration': 1,
+'autoAnimateUnmatched': true,
+'jumpToSlide': true,
+'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"<i class=\"fas fa-gear\"></i>","content":"<ul class=\"slide-menu-items\">\n<li class=\"slide-tool-item active\" data-item=\"0\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\"><kbd>f</kbd> Fullscreen</a></li>\n<li class=\"slide-tool-item\" data-item=\"1\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\"><kbd>s</kbd> Speaker View</a></li>\n<li class=\"slide-tool-item\" data-item=\"2\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\"><kbd>o</kbd> Slide Overview</a></li>\n<li class=\"slide-tool-item\" data-item=\"3\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\"><kbd>e</kbd> PDF Export Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"4\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\"><kbd>r</kbd> Scroll View Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"5\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\"><kbd>?</kbd> Keyboard Help</a></li>\n</ul>"}],"openButton":true},
+'smaller': false,
+ 
+        // Display controls in the bottom right corner
+        controls: false,
+
+        // Help the user learn the controls by providing hints, for example by
+        // bouncing the down arrow when they first encounter a vertical slide
+        controlsTutorial: false,
+
+        // Determines where controls appear, "edges" or "bottom-right"
+        controlsLayout: 'edges',
+
+        // Visibility rule for backwards navigation arrows; "faded", "hidden"
+        // or "visible"
+        controlsBackArrows: 'faded',
+
+        // Display a presentation progress bar
+        progress: true,
+
+        // Display the page number of the current slide
+        slideNumber: 'c/t',
+
+        // 'all', 'print', or 'speaker'
+        showSlideNumber: 'all',
+
+        // Add the current slide number to the URL hash so that reloading the
+        // page/copying the URL will return you to the same slide
+        hash: true,
+
+        // Start with 1 for the hash rather than 0
+        hashOneBasedIndex: false,
+
+        // Flags if we should monitor the hash and change slides accordingly
+        respondToHashChanges: true,
+
+        // Push each slide change to the browser history
+        history: true,
+
+        // Enable keyboard shortcuts for navigation
+        keyboard: true,
+
+        // Enable the slide overview mode
+        overview: true,
+
+        // Disables the default reveal.js slide layout (scaling and centering)
+        // so that you can use custom CSS layout
+        disableLayout: false,
+
+        // Vertical centering of slides
+        center: false,
+
+        // Enables touch navigation on devices with touch input
+        touch: true,
+
+        // Loop the presentation
+        loop: false,
+
+        // Change the presentation direction to be RTL
+        rtl: false,
+
+        // see https://revealjs.com/vertical-slides/#navigation-mode
+        navigationMode: 'linear',
+
+        // Randomizes the order of slides each time the presentation loads
+        shuffle: false,
+
+        // Turns fragments on and off globally
+        fragments: true,
+
+        // Flags whether to include the current fragment in the URL,
+        // so that reloading brings you to the same fragment position
+        fragmentInURL: false,
+
+        // Flags if the presentation is running in an embedded mode,
+        // i.e. contained within a limited portion of the screen
+        embedded: false,
+
+        // Flags if we should show a help overlay when the questionmark
+        // key is pressed
+        help: true,
+
+        // Flags if it should be possible to pause the presentation (blackout)
+        pause: true,
+
+        // Flags if speaker notes should be visible to all viewers
+        showNotes: false,
+
+        // Global override for autoplaying embedded media (null/true/false)
+        autoPlayMedia: null,
+
+        // Global override for preloading lazy-loaded iframes (null/true/false)
+        preloadIframes: null,
+
+        // Number of milliseconds between automatically proceeding to the
+        // next slide, disabled when set to 0, this value can be overwritten
+        // by using a data-autoslide attribute on your slides
+        autoSlide: 0,
+
+        // Stop auto-sliding after user input
+        autoSlideStoppable: true,
+
+        // Use this method for navigation when auto-sliding
+        autoSlideMethod: null,
+
+        // Specify the average time in seconds that you think you will spend
+        // presenting each slide. This is used to show a pacing timer in the
+        // speaker view
+        defaultTiming: null,
+
+        // Enable slide navigation via mouse wheel
+        mouseWheel: false,
+
+        // The display mode that will be used to show slides
+        display: 'block',
+
+        // Hide cursor if inactive
+        hideInactiveCursor: true,
+
+        // Time before the cursor is hidden (in ms)
+        hideCursorTime: 5000,
+
+        // Opens links in an iframe preview overlay
+        previewLinks: false,
+
+        // Transition style (none/fade/slide/convex/concave/zoom)
+        transition: 'none',
+
+        // Transition speed (default/fast/slow)
+        transitionSpeed: 'default',
+
+        // Transition style for full page slide backgrounds
+        // (none/fade/slide/convex/concave/zoom)
+        backgroundTransition: 'none',
+
+        // Number of slides away from the current that are visible
+        viewDistance: 3,
+
+        // Number of slides away from the current that are visible on mobile
+        // devices. It is advisable to set this to a lower number than
+        // viewDistance in order to save resources.
+        mobileViewDistance: 2,
+
+        // The "normal" size of the presentation, aspect ratio will be preserved
+        // when the presentation is scaled to fit different resolutions. Can be
+        // specified using percentage units.
+        width: 1050,
+
+        height: 700,
+
+        // Factor of the display size that should remain empty around the content
+        margin: 0.1,
+
+        math: {
+          mathjax: 'https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js',
+          config: 'TeX-AMS_HTML-full',
+          tex2jax: {
+            inlineMath: [['\\(','\\)']],
+            displayMath: [['\\[','\\]']],
+            balanceBraces: true,
+            processEscapes: false,
+            processRefs: true,
+            processEnvironments: true,
+            preview: 'TeX',
+            skipTags: ['script','noscript','style','textarea','pre','code'],
+            ignoreClass: 'tex2jax_ignore',
+            processClass: 'tex2jax_process'
+          },
+        },
+
+        // reveal.js plugins
+        plugins: [QuartoLineHighlight, PdfExport, RevealMenu, QuartoSupport,
+
+          RevealMath,
+          RevealNotes,
+          RevealSearch,
+          RevealZoom
+        ]
+      });
+    </script>
+    <script id="quarto-html-after-body" type="application/javascript">
+      window.document.addEventListener("DOMContentLoaded", function (event) {
+        const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
+        tabsets.forEach(function(tabset) {
+          const tabby = new Tabby('#' + tabset.id);
+        });
+        const isCodeAnnotation = (el) => {
+          for (const clz of el.classList) {
+            if (clz.startsWith('code-annotation-')) {                     
+              return true;
+            }
+          }
+          return false;
+        }
+        const onCopySuccess = function(e) {
+          // button target
+          const button = e.trigger;
+          // don't keep focus
+          button.blur();
+          // flash "checked"
+          button.classList.add('code-copy-button-checked');
+          var currentTitle = button.getAttribute("title");
+          button.setAttribute("title", "Copied!");
+          let tooltip;
+          if (window.bootstrap) {
+            button.setAttribute("data-bs-toggle", "tooltip");
+            button.setAttribute("data-bs-placement", "left");
+            button.setAttribute("data-bs-title", "Copied!");
+            tooltip = new bootstrap.Tooltip(button, 
+              { trigger: "manual", 
+                customClass: "code-copy-button-tooltip",
+                offset: [0, -8]});
+            tooltip.show();    
+          }
+          setTimeout(function() {
+            if (tooltip) {
+              tooltip.hide();
+              button.removeAttribute("data-bs-title");
+              button.removeAttribute("data-bs-toggle");
+              button.removeAttribute("data-bs-placement");
+            }
+            button.setAttribute("title", currentTitle);
+            button.classList.remove('code-copy-button-checked');
+          }, 1000);
+          // clear code selection
+          e.clearSelection();
+        }
+        const getTextToCopy = function(trigger) {
+          const outerScaffold = trigger.parentElement.cloneNode(true);
+          const codeEl = outerScaffold.querySelector('code');
+          for (const childEl of codeEl.children) {
+            if (isCodeAnnotation(childEl)) {
+              childEl.remove();
+            }
+          }
+          return codeEl.innerText;
+        }
+        const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+          text: getTextToCopy
+        });
+        clipboard.on('success', onCopySuccess);
+        if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+          const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+            text: getTextToCopy,
+            container: window.document.getElementById('quarto-embedded-source-code-modal')
+          });
+          clipboardModal.on('success', onCopySuccess);
+        }
+          var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+          var mailtoRegex = new RegExp(/^mailto:/);
+            var filterRegex = new RegExp('/' + window.location.host + '/');
+          var isInternal = (href) => {
+              return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+          }
+          // Inspect non-navigation links and adorn them if external
+         var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+          for (var i=0; i<links.length; i++) {
+            const link = links[i];
+            if (!isInternal(link.href)) {
+              // undo the damage that might have been done by quarto-nav.js in the case of
+              // links that we want to consider external
+              if (link.dataset.originalHref !== undefined) {
+                link.href = link.dataset.originalHref;
+              }
+            }
+          }
+        function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+          const config = {
+            allowHTML: true,
+            maxWidth: 500,
+            delay: 100,
+            arrow: false,
+            appendTo: function(el) {
+                return el.closest('section.slide') || el.parentElement;
+            },
+            interactive: true,
+            interactiveBorder: 10,
+            theme: 'light-border',
+            placement: 'bottom-start',
+          };
+          if (contentFn) {
+            config.content = contentFn;
+          }
+          if (onTriggerFn) {
+            config.onTrigger = onTriggerFn;
+          }
+          if (onUntriggerFn) {
+            config.onUntrigger = onUntriggerFn;
+          }
+            config['offset'] = [0,0];
+            config['maxWidth'] = 700;
+          window.tippy(el, config); 
+        }
+        const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+        for (var i=0; i<noterefs.length; i++) {
+          const ref = noterefs[i];
+          tippyHover(ref, function() {
+            // use id or data attribute instead here
+            let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+            try { href = new URL(href).hash; } catch {}
+            const id = href.replace(/^#\/?/, "");
+            const note = window.document.getElementById(id);
+            if (note) {
+              return note.innerHTML;
+            } else {
+              return "";
+            }
+          });
+        }
+        const findCites = (el) => {
+          const parentEl = el.parentElement;
+          if (parentEl) {
+            const cites = parentEl.dataset.cites;
+            if (cites) {
+              return {
+                el,
+                cites: cites.split(' ')
+              };
+            } else {
+              return findCites(el.parentElement)
+            }
+          } else {
+            return undefined;
+          }
+        };
+        var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+        for (var i=0; i<bibliorefs.length; i++) {
+          const ref = bibliorefs[i];
+          const citeInfo = findCites(ref);
+          if (citeInfo) {
+            tippyHover(citeInfo.el, function() {
+              var popup = window.document.createElement('div');
+              citeInfo.cites.forEach(function(cite) {
+                var citeDiv = window.document.createElement('div');
+                citeDiv.classList.add('hanging-indent');
+                citeDiv.classList.add('csl-entry');
+                var biblioDiv = window.document.getElementById('ref-' + cite);
+                if (biblioDiv) {
+                  citeDiv.innerHTML = biblioDiv.innerHTML;
+                }
+                popup.appendChild(citeDiv);
+              });
+              return popup.innerHTML;
+            });
+          }
+        }
+      });
+      </script>
+    
+
+</body></html>
